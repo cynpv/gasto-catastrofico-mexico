@@ -1,0 +1,846 @@
+<html>
+<head>
+<title>Estructura de la base de datos bd_seguro_popular</title>
+<meta http-equiv='Content-Type' content='text/html; charset=iso-8859-1'>
+<style title='Default' type='text/css'>
+	h1
+	{
+		color : #121F4A;
+		font-family : Arial;
+		font-size : 13pt;
+		text-align : center;
+	}
+	h3
+	{
+		color : #121F4A;
+		font-family : Arial;
+		font-size: 10pt;
+		text-align : center;
+		font-weight : normal;
+	}
+	caption
+	{
+		color : #121F4A;
+		font-family : Arial;
+		font-size: 10pt;
+		text-align : center;
+		font-weight : normal;
+	}
+	.tb_h
+	{
+		background-color : #121F4A;
+		color : #FFFFFF;
+		font-family : Arial;
+		font-size: 10pt;
+		text-align : center;
+		font-weight : normal;
+	}
+	.tb_r
+	{
+		background-color : #FFFFFF;
+		color : #121F4A;
+		font-family : Arial;
+		font-size: 10pt;
+		text-align : center;
+		font-weight : normal;
+	}
+	.values
+	{
+		background-color : #FFFFFF;
+		color : #121F4A;
+		font-family : Arial;
+		font-size: 10pt;
+		margin-left: 2.5em;
+		Text-align : left;
+		font-weight : normal;
+	}
+</style>
+</head>
+<body>
+<h1>bd_seguro_popular</h1>
+<h1 class='tb_r'>La llave de las tablas está en <b>negritas</b></h1>
+<br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_hogares</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>entidad</td><td>char(2)</td><td align='left'>Código de la entidad</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>municip</td><td>char(3)</td><td align='left'>Código del municipio o delegación</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>localid</td><td>char(4)</td><td align='left'>Código de la localidad</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>ageb</td><td>char(4)</td><td align='left'>Clave de AGEB</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>manzana</td><td>char(3)</td><td align='left'>Manzana</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>num_prog</td><td>smallint</td><td align='left'>Número progresivo de la vivienda</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>hogar</td><td>smallint</td><td align='left'>Número de hogar de la vivienda</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>tothogar</td><td>smallint</td><td align='left'>Total de hogares en la vivienda</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>cuest</td><td>smallint</td><td align='left'>Número de cuestionario del hogar</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>totcuest</td><td>smallint</td><td align='left'>Total de cuestionarios del hogar</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>foliopaq</td><td>smallint</td><td align='left'>Folio de paquete</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>conspaq</td><td>smallint</td><td align='left'>Consecutivo del cuestionario en el paquete</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>caja</td><td>smallint</td><td align='left'>Caja donde está el cuestionario</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>lote</td><td>smallint</td><td align='left'>Lote asignado al paquete</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>paquete</td><td>smallint</td><td align='left'>Paquete del cuestionario en la caja</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>calle</td><td>varchar(150)</td><td align='left'>Calle</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>num_ext</td><td>varchar(20)</td><td align='left'>Número exterior</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>num_int</td><td>varchar(20)</td><td align='left'>Número interior</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>colonia</td><td>varchar(80)</td><td align='left'>Colonia</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>cp</td><td>varchar(5)</td><td align='left'>Código postal</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>tipo_h</td><td>char(1)</td><td align='left'>Tipo de hogar</td><td class='values'>'C' = Control<br>'T' = Tratamiento<br></td></tr>
+	<tr class='tb_r'><td>rur_urb</td><td>char(1)</td><td align='left'>Tipo de localidad</td><td class='values'>'R' = Rural<br>'U' = Urbana<br></td></tr>
+	<tr class='tb_r'><td>panel</td><td>char(1)</td><td align='left'>Tipo de panel del cuestionario</td><td class='values'>'A' = Panel A<br>'B' = Panel B<br></td></tr>
+	<tr class='tb_r'><td>nom_ent1</td><td>varchar(100)</td><td align='left'>Nombre del entrevistador de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_ent1</td><td>smallint</td><td align='left'>Identificador del entrevistador de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia1</td><td>smallint</td><td align='left'>Día en que se realizó la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes1</td><td>smallint</td><td align='left'>Mes en que se realizó la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio1</td><td>smallint</td><td align='left'>Año en que se realizó la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>res1</td><td>smallint</td><td align='left'>Código de resultado de la visita 1</td><td class='values'>1 = Entrevista completa<br>2 = Entrevista incompleta<br>3 = Informante inadecuado<br>4 = Entrevista aplazada (hacer cita)<br>5 = Ausencia de ocupantes en el momento de la visita<br>6 = Se negó a dar información<br>12 = Otro (especifique en observaciones)<br></td></tr>
+	<tr class='tb_r'><td>hora_i1</td><td>smallint</td><td align='left'>Hora de inicio de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_i1</td><td>smallint</td><td align='left'>Minuto de inicio de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>hora_f1</td><td>smallint</td><td align='left'>Hora de término de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_f1</td><td>smallint</td><td align='left'>Minuto de término de la visita 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>nom_ent2</td><td>varchar(100)</td><td align='left'>Nombre del entrevistador de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_ent2</td><td>smallint</td><td align='left'>Identificador del entrevistador de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia2</td><td>smallint</td><td align='left'>Día en que se realizó la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes2</td><td>smallint</td><td align='left'>Mes en que se realizó la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio2</td><td>smallint</td><td align='left'>Año en que se realizó la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>res2</td><td>smallint</td><td align='left'>Código de resultado de la visita 2</td><td class='values'>1 = Entrevista completa<br>2 = Entrevista incompleta<br>3 = Informante inadecuado<br>4 = Entrevista aplazada (hacer cita)<br>5 = Ausencia de ocupantes en el momento de la visita<br>6 = Se negó a dar información<br>12 = Otro (especifique en observaciones)<br></td></tr>
+	<tr class='tb_r'><td>hora_i2</td><td>smallint</td><td align='left'>Hora de inicio de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_i2</td><td>smallint</td><td align='left'>Minuto de inicio de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>hora_f2</td><td>smallint</td><td align='left'>Hora de término de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_f2</td><td>smallint</td><td align='left'>Minuto de término de la visita 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>nom_ent3</td><td>varchar(100)</td><td align='left'>Nombre del entrevistador de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_ent3</td><td>smallint</td><td align='left'>Identificador del entrevistador de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia3</td><td>smallint</td><td align='left'>Día en que se realizó la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes3</td><td>smallint</td><td align='left'>Mes en que se realizó la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio3</td><td>smallint</td><td align='left'>Año en que se realizó la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>res3</td><td>smallint</td><td align='left'>Código de resultado de la visita 3</td><td class='values'>1 = Entrevista completa<br>2 = Entrevista incompleta<br>3 = Informante inadecuado<br>4 = Entrevista aplazada (hacer cita)<br>5 = Ausencia de ocupantes en el momento de la visita<br>6 = Se negó a dar información<br>12 = Otro (especifique en observaciones)<br></td></tr>
+	<tr class='tb_r'><td>hora_i3</td><td>smallint</td><td align='left'>Hora de inicio de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_i3</td><td>smallint</td><td align='left'>Minuto de inicio de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>hora_f3</td><td>smallint</td><td align='left'>Hora de término de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>min_f3</td><td>smallint</td><td align='left'>Minuto de término de la visita 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona seleccionada</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>r_sjest</td><td>smallint</td><td align='left'>Resultado de la entrevista al sujeto de estudio</td><td class='values'>1 = Entrevista completa<br>2 = Entrevista incompleta<br>3 = Informante inadecuado<br>4 = Entrevista aplazada (hacer cita)<br>5 = Ausencia de ocupantes en el momento de la visita<br>6 = Se negó a dar información<br>12 = Otro (especifique en observaciones)<br></td></tr>
+	<tr class='tb_r'><td>resf</td><td>smallint</td><td align='left'>Resultado final de la entrevista</td><td class='values'>1 = Entrevista completa<br>2 = Entrevista incompleta<br>3 = Informante inadecuado<br>4 = Entrevista aplazada (hacer cita)<br>5 = Ausencia de ocupantes en el momento de la visita<br>6 = Se negó a dar información<br>12 = Otro (especifique en observaciones)<br></td></tr>
+	<tr class='tb_r'><td>P01D111</td><td>smallint</td><td align='left'>Número de identificación del informante adecuado</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P05D0001</td><td>smallint</td><td align='left'>Total de residentes de 18 años o más en el hogar</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P05D0002</td><td>smallint</td><td align='left'>Número de residente de la persona seleccionada</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D01</td><td>smallint</td><td align='left'>11.1 Servicios de salud como paciente externo en los últimos 12 meses (veces)</td><td class='values'>0 = Ninguna<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D10</td><td>smallint</td><td align='left'>11.10 Servicios de salud como internado en los últimos 12 meses (veces)</td><td class='values'>0 = Ninguna<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>obser1</td><td>varchar(255)</td><td align='left'>Observaciones 1</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>obser2</td><td>varchar(255)</td><td align='left'>Observaciones 2</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>obser3</td><td>varchar(255)</td><td align='left'>Observaciones 3</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>n_sup</td><td>varchar(100)</td><td align='left'>Nombre del supervisor</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>c_sup</td><td>smallint</td><td align='left'>Identificador del supervisor</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia_sup</td><td>smallint</td><td align='left'>Día de la supervisión</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes_sup</td><td>smallint</td><td align='left'>Mes de la supervisión</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio_sup</td><td>smallint</td><td align='left'>Año de la supervisión</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>n_val</td><td>varchar(100)</td><td align='left'>Nombre del validador</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>c_val</td><td>smallint</td><td align='left'>Identificador del validador</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia_val</td><td>smallint</td><td align='left'>Día de la validación</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes_val</td><td>smallint</td><td align='left'>Mes de la validación</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio_val</td><td>smallint</td><td align='left'>Año de la validación</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>n_cap</td><td>varchar(100)</td><td align='left'>Nombre del capturista</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>c_cap</td><td>smallint</td><td align='left'>Identificador del capturista</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>dia_cap</td><td>smallint</td><td align='left'>Día de la captura</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes_cap</td><td>smallint</td><td align='left'>Mes de la captura</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio_cap</td><td>smallint</td><td align='left'>Año de la captura</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>conglome</td><td>varchar(30)</td><td align='left'>Clave del conglomerado</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>fechaf</td><td>char(15)</td><td align='left'>Fecha final de entrevista</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_personas</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_pers</b></td><td><b>char(11)</b></td><td align='left'><b>Identificador de la persona</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_hogar</td><td>char(9)</td><td align='left'>Identificador del hogar</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>num_pers</td><td>smallint</td><td align='left'>Número de registro de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>nombre</td><td>varchar(60)</td><td align='left'>Nombre(s) de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>paterno</td><td>varchar(60)</td><td align='left'>Apellido paterno de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>materno</td><td>varchar(60)</td><td align='left'>Apellido materno de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D03</td><td>smallint</td><td align='left'>1.3 Parentesco</td><td class='values'>1 = Jefe o jefa<br>2 = Esposo o cónyuge<br>3 = Hijo(a)<br>4 = Hijo(a) político<br>5 = Padre o madre<br>6 = Suegro o suegra<br>7 = Hermano(a)<br>8 = Concubina<br>9 = Otro parentesco<br>10 = No es pariente<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>sexo</td><td>smallint</td><td align='left'>1.4 Sexo de la persona</td><td class='values'>1 = Hombre<br>2 = Mujer<br></td></tr>
+	<tr class='tb_r'><td>dia</td><td>smallint</td><td align='left'>1.5.1 Día de nacimiento de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>mes</td><td>smallint</td><td align='left'>1.5.2 Mes de nacimiento de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>anio</td><td>smallint</td><td align='left'>1.5.3 Año de nacimiento de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D05</td><td>smallint</td><td align='left'>1.5.4 Fecha de nacimiento de la persona (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>edad</td><td>smallint</td><td align='left'>1.6 Edad de la persona</td><td class='values'>0 = Menos de 1 año<br>98 = 98 años o más<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D07</td><td>smallint</td><td align='left'>1.7 Persona elegible (edad igual o mayor a 18 años)</td><td class='values'>0 = Persona menor de 18 años<br>1 = Persona de 18 años o más<br></td></tr>
+	<tr class='tb_r'><td>P01D08</td><td>smallint</td><td align='left'>1.8 Total de personas elegibles en el hogar</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D09</td><td>smallint</td><td align='left'>1.9 Informante (Persona seleccionada con la tabla de la sección V)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D1001</td><td>smallint</td><td align='left'>1.10.1 Escolaridad (nivel)</td><td class='values'>0 = Ninguno<br>1 = Kinder<br>2 = Primaria<br>3 = Secundaria<br>4 = Preparatoria o bachillerato<br>5 = Normal<br>6 = Carrera técnica o comercial<br>7 = Licenciatura<br>8 = Postgrado<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D1002</td><td>smallint</td><td align='left'>1.10.2 Escolaridad (año escolar)</td><td class='values'>0 = Ninguno<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D11</td><td>smallint</td><td align='left'>1.11 Estado civil</td><td class='values'>1 = Nunca se ha casado<br>2 = Unión libre<br>3 = Casado(a)<br>4 = Separado(a)<br>5 = Divorciado(a)<br>6 = Viudo(a)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D12</td><td>smallint</td><td align='left'>1.12 Proveedor (principal entrada económica)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D13</td><td>smallint</td><td align='left'>1.13 Seguro médico</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D1401</td><td>smallint</td><td align='left'>1.14.1 Seguro médico obligatorio</td><td class='values'>0 = No/ninguno<br>1 = IMSS<br>2 = ISSSTE<br>3 = PEMEX<br>4 = SEDENA<br>5 = MARINA<br>6 = Otro<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D1402</td><td>varchar(60)</td><td align='left'>1.14.2 Seguro médico obligatorio (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D15</td><td>smallint</td><td align='left'>1.15 Seguro obligatorio (asegurado directo)</td><td class='values'>1 = Asegurado(a)<br>2 = Beneficiario(a)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D1601</td><td>smallint</td><td align='left'>1.16.1 Seguro médico voluntario</td><td class='values'>0 = No/ninguno<br>1 = Seguro Popular<br>2 = Privado<br>3 = IMSS voluntario<br>4 = Otro<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P01D1602</td><td>varchar(60)</td><td align='left'>1.16.2 Seguro médico voluntario (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P01D17</td><td>smallint</td><td align='left'>1.17 Seguro voluntario (asegurado directo)</td><td class='values'>1 = Asegurado(a)<br>2 = Beneficiario(a)<br>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion2</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P02D01</td><td>smallint</td><td align='left'>2.1 Piso de la vivienda</td><td class='values'>1 = Tierra<br>2 = Cemento o firme<br>3 = Mosaico, madera u otros recubrimientos<br></td></tr>
+	<tr class='tb_r'><td>P02D02</td><td>smallint</td><td align='left'>2.2 Número de cuartos</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P02D03</td><td>smallint</td><td align='left'>2.3 Número de sillas</td><td class='values'>0 = Ninguna<br></td></tr>
+	<tr class='tb_r'><td>P02D04</td><td>smallint</td><td align='left'>2.4 Número de mesas</td><td class='values'>0 = Ninguna<br></td></tr>
+	<tr class='tb_r'><td>P02D05</td><td>smallint</td><td align='left'>2.5 Servicio sanitario</td><td class='values'>1 = Excusado o sanitario<br>2 = Letrina o retrete<br>3 = Fosa<br>4 = Hoyo negro o pozo ciego<br>5 = No tienen servicio sanitario (hacen en el piso, etc)<br></td></tr>
+	<tr class='tb_r'><td>P02D06</td><td>smallint</td><td align='left'>2.6 Conexión de agua</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D07</td><td>smallint</td><td align='left'>2.7 Automóviles en la vivienda</td><td class='values'>0 = Ninguno<br></td></tr>
+	<tr class='tb_r'><td>P02D08</td><td>smallint</td><td align='left'>2.8 Vivienda con electricidad</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0901</td><td>smallint</td><td align='left'>2.9.1 Bienes en la vivienda (bicicleta)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0902</td><td>smallint</td><td align='left'>2.9.2 Bienes en la vivienda (reloj)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0903</td><td>smallint</td><td align='left'>2.9.3 Bienes en la vivienda (tinaco)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0904</td><td>smallint</td><td align='left'>2.9.4 Bienes en la vivienda (lavadora)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0905</td><td>smallint</td><td align='left'>2.9.5 Bienes en la vivienda (estufa de gas)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0906</td><td>smallint</td><td align='left'>2.9.6 Bienes en la vivienda (refrigerador)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0907</td><td>smallint</td><td align='left'>2.9.7 Bienes en la vivienda (línea telefónica fija)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0908</td><td>smallint</td><td align='left'>2.9.8 Bienes en la vivienda (teléfono celular)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0909</td><td>smallint</td><td align='left'>2.9.9 Bienes en la vivienda (televisión)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0910</td><td>smallint</td><td align='left'>2.9.10 Bienes en la vivienda (computadora)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0911</td><td>smallint</td><td align='left'>2.9.11 Bienes en la vivienda (reproductor de video)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0912</td><td>smallint</td><td align='left'>2.9.12 Bienes en la vivienda (conexión a internet)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0913</td><td>smallint</td><td align='left'>2.9.13 Bienes en la vivienda (suscripción a revistas o periódicos)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0914</td><td>smallint</td><td align='left'>2.9.14 Bienes en la vivienda (empleado doméstico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P02D0915</td><td>smallint</td><td align='left'>2.9.15 Bienes en la vivienda (otra vivienda)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion3</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P03D01</td><td>integer</td><td align='left'>3.1 Gasto semana pasada en transporte público</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D02</td><td>integer</td><td align='left'>3.2 Gasto en total último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D03</td><td>integer</td><td align='left'>3.3 Gasto en alimentos sin alcohol ni cigarros último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D04</td><td>integer</td><td align='left'>3.4 Gasto en restaurantes último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D05</td><td>integer</td><td align='left'>3.5 Gasto en bebidas alcohólicas último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D06</td><td>integer</td><td align='left'>3.6 Gasto en tabaco último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D07</td><td>integer</td><td align='left'>3.7 Gasto en productos de limpieza para la vivienda último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D08</td><td>integer</td><td align='left'>3.8 Gasto en renta, gas, electricidad, etc. último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D09</td><td>integer</td><td align='left'>3.9 Gasto en educación último mes</td><td class='values'>99999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D10</td><td>integer</td><td align='left'>3.10 Gasto en transporte (cuidados, servicios de salud) último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D11</td><td>integer</td><td align='left'>3.11 Gasto en cuidado de salud último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D12</td><td>integer</td><td align='left'>3.12 Gasto en vehículos (gasolina, servicios, etc.) último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D13</td><td>integer</td><td align='left'>3.13 Gasto en entretenimiento y recreación último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D14</td><td>integer</td><td align='left'>3.14 Gasto en comunicación último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D15</td><td>integer</td><td align='left'>3.15 Gasto en cuidados de hospital (pasar la noche) último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D16</td><td>integer</td><td align='left'>3.16 Gasto en cuidados de hospital (sin pasar ninguna noche) último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D17</td><td>integer</td><td align='left'>3.17 Gasto en cuidados de curanderos tradicionales último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D18</td><td>integer</td><td align='left'>3.18 Gasto en dentista último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D19</td><td>integer</td><td align='left'>3.19 Gasto en medicinas último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D20</td><td>integer</td><td align='left'>3.20 Gasto en lentes, aparatos auditivos, etc. último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D21</td><td>integer</td><td align='left'>3.21 Gasto en diagnósticos y exámenes de laboratorio último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D22</td><td>integer</td><td align='left'>3.22 Gasto en cualquier otro producto o servicio de salud último mes</td><td class='values'>9999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D23</td><td>smallint</td><td align='left'>3.23 Veces que fueron internados miembros del hogar (al menos una noche) últimos 12 meses</td><td class='values'>0 = Ninguna<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D24</td><td>integer</td><td align='left'>3.24 Gasto por noches de hospitalización últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D25</td><td>integer</td><td align='left'>3.25 Gasto en primas de seguros voluntarios últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D26</td><td>integer</td><td align='left'>3.26 Gasto en vestido, calzado, accesorios últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D27</td><td>integer</td><td align='left'>3.27 Gasto en utensilios y blancos para el hogar últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D28</td><td>integer</td><td align='left'>3.28 Gasto en muebles y aparatos para el hogar últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D29</td><td>integer</td><td align='left'>3.29 Gasto en artículos recreativos últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D30</td><td>integer</td><td align='left'>3.30 Gasto en viajes últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D31</td><td>integer</td><td align='left'>3.31 Gasto en compra de vehículos últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D32</td><td>integer</td><td align='left'>3.32 Gasto en otros gastos no mencionados últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D33</td><td>smallint</td><td align='left'>3.33 Utilización de ingresos para gastos de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D34</td><td>integer</td><td align='left'>3.34 Cantidad de ingresos para gastos de salud últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D35</td><td>smallint</td><td align='left'>3.35 Utilización de ahorros para gastos de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D36</td><td>integer</td><td align='left'>3.36 Cantidad de ahorros para gastos de salud últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D37</td><td>smallint</td><td align='left'>3.37 Venta de objetos para gastos de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D38</td><td>integer</td><td align='left'>3.38 Cantidad obtenida por venta de objetos para gastos de salud últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D39</td><td>smallint</td><td align='left'>3.39 Utilización de préstamos para gastos de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D40</td><td>integer</td><td align='left'>3.40 Cantidad que solicitó prestada para gastos de salud últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D41</td><td>smallint</td><td align='left'>3.41 Utilización de otras fuentes para gastos de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D42</td><td>smallint</td><td align='left'>3.42 No percepción de ingresos durante periodo de enfermedad últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D43</td><td>integer</td><td align='left'>3.43 Cantidad a la que renunció por enfermedad últimos 12 meses</td><td class='values'>999999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P03D44</td><td>smallint</td><td align='left'>3.44 Petición de pago informal (extra) por parte de profesional de salud últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion4</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P04D01</td><td>smallint</td><td align='left'>4.1 Conocimiento del programa Seguro Popular</td><td class='values'>1 = Bastante<br>2 = Algo<br>3 = Nada<br></td></tr>
+	<tr class='tb_r'><td>P04D0201</td><td>smallint</td><td align='left'>4.2.1 Medio de conocimiento del programa Seguro Popular</td><td class='values'>1 = Radio<br>2 = Televisión<br>3 = Posters/carteles<br>4 = Altavoces<br>5 = En la clínica de salud<br>6 = Por familiares o amigos<br>7 = Otro<br></td></tr>
+	<tr class='tb_r'><td>P04D0202</td><td>varchar(60)</td><td align='left'>4.2.2 Medio de conocimiento del programa Seguro Popular (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P04D03</td><td>smallint</td><td align='left'>4.3 Inscripción al Seguro Popular</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P04D04</td><td>varchar(10)</td><td align='left'>4.4 Número de afiliación del Seguro Popular</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P04D05</td><td>smallint</td><td align='left'>4.5 Calidad de servicios del programa Seguro Popular</td><td class='values'>1 = Muy buena<br>2 = Buena<br>3 = Regular<br>4 = Mala<br>5 = Muy mala<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D06</td><td>smallint</td><td align='left'>4.6 Satisfacción con calidad de servicios del programa Seguro Popular</td><td class='values'>1 = Muy satisfecho<br>2 = Poco satisfecho<br>3 = Ni satisfecho ni insatisfecho<br>4 = Un poco insatisfecho<br>5 = Muy insatisfecho<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D07</td><td>smallint</td><td align='left'>4.7 Evolución de calidad de servicios del programa Seguro Popular</td><td class='values'>1 = Han mejorado<br>2 = Siguen igual<br>3 = Han empeorado<br>8 = No contesta<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D08</td><td>smallint</td><td align='left'>4.8 Explicación de beneficios del Seguro Popular</td><td class='values'>1 = Muy claro<br>2 = Claro<br>3 = Nada claro<br></td></tr>
+	<tr class='tb_r'><td>P04D09</td><td>smallint</td><td align='left'>4.9 Pago de dinero para afiliación al Seguro Popular</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D10</td><td>smallint</td><td align='left'>4.10 Buen trato durante afiliación al Seguro Popular</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D11</td><td>smallint</td><td align='left'>4.11 Deseos de renovar afiliación al Seguro Popular el siguiente periodo</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D12</td><td>smallint</td><td align='left'>4.12 Deseo de afiliación al Seguro Popular</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1301</td><td>smallint</td><td align='left'>4.13.1 Recibe beneficio de programa (Oportunidades)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1302</td><td>smallint</td><td align='left'>4.13.2 Recibe beneficio de programa (Arranque parejo)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1303</td><td>smallint</td><td align='left'>4.13.3 Recibe beneficio de programa (Procampo)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1304</td><td>smallint</td><td align='left'>4.13.4 Recibe beneficio de programa (Liconsa y/o Diconsa)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1401</td><td>smallint</td><td align='left'>4.14.1 Institución de elección para servicios de salud</td><td class='values'>1 = IMSS<br>2 = IMSS-Oportunidades<br>3 = ISSSTE<br>4 = Secretaría de Salud/Seguro Popular<br>5 = PEMEX<br>6 = Otro<br></td></tr>
+	<tr class='tb_r'><td>P04D1402</td><td>varchar(60)</td><td align='left'>4.14.2 Institución de elección para servicios de salud (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P04D1501</td><td>smallint</td><td align='left'>4.15.1 Preferencia por calidad de servicio de salud (IMSS)</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1502</td><td>smallint</td><td align='left'>4.15.2 Preferencia por calidad de servicio de salud (ISSSTE)</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1503</td><td>smallint</td><td align='left'>4.15.3 Preferencia por calidad de servicio de salud (Secretaría de Salud/Seguro Popular)</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1504</td><td>smallint</td><td align='left'>4.15.4 Preferencia por calidad de servicio de salud (PEMEX)</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P04D1505</td><td>smallint</td><td align='left'>4.15.5 Preferencia por calidad de servicio de salud (IMSS-Oportunidades)</td><td class='values'>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion5</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P05D0101</td><td>smallint</td><td align='left'>5.1.1 Idioma en el que aprendió a hablar</td><td class='values'>1 = Español<br>2 = Indígena<br>3 = Otro<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D0102</td><td>varchar(60)</td><td align='left'>5.1.2 Idioma en el que aprendió a hablar (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P05D02</td><td>smallint</td><td align='left'>5.2 Habla dialecto o lengua indígena</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>sexo</td><td>smallint</td><td align='left'>5.3 Sexo de la persona seleccionada</td><td class='values'>1 = Hombre<br>2 = Mujer<br></td></tr>
+	<tr class='tb_r'><td>edad</td><td>smallint</td><td align='left'>5.4 Edad de la persona seleccionada</td><td class='values'>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D05</td><td>smallint</td><td align='left'>5.5 Rango en donde está su edad</td><td class='values'>1 = 18 a 19<br>2 = 20 a 29<br>3 = 30 a 39<br>4 = 40 a 49<br>5 = 50 a 59<br>6 = 60 a 69<br>7 = 70 o más<br></td></tr>
+	<tr class='tb_r'><td>P05D06</td><td>smallint</td><td align='left'>5.6 Peso en kilogramos</td><td class='values'>999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D07</td><td>smallint</td><td align='left'>5.7 Estatura en centímetros</td><td class='values'>999 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D08</td><td>smallint</td><td align='left'>5.8 Estado civil</td><td class='values'>1 = Soltero(a)<br>2 = Casado(a)<br>3 = Separado(a)<br>4 = Divorciado(a)<br>5 = Viudo(a)<br>6 = Unión libre<br></td></tr>
+	<tr class='tb_r'><td>P05D09</td><td>smallint</td><td align='left'>5.9 Nivel escolar terminado</td><td class='values'>1 = Sin estudios<br>2 = Menos que primaria<br>3 = Primaria completa<br>4 = Secundaria completa<br>5 = Preparatoria o vocacional completa<br>6 = Normal completa<br>7 = Carrera técnica o comercial completa<br>8 = Universidad incompleta<br>9 = Universidad completa (titulado)<br>10 = Postgrado<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D10</td><td>smallint</td><td align='left'>5.10 Frecuencia de atención a ceremonias religiosas</td><td class='values'>1 = Más de una vez por semana<br>2 = Una vez a la semana<br>3 = Una vez al mes<br>4 = Sólo en ocasiones especiales<br>5 = Nunca<br>6 = No tiene religión<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D11</td><td>smallint</td><td align='left'>5.11 Trabajo actual</td><td class='values'>1 = Empleado de gobierno<br>2 = Empleado no de gobierno<br>3 = Campesino<br>4 = Miembro de cooperativa<br>5 = Por su cuenta<br>6 = Patrón<br>7 = Jubilado o pensionado<br>8 = Trabajo no remunerado<br>9 = No trabaja<br></td></tr>
+	<tr class='tb_r'><td>P05D12</td><td>smallint</td><td align='left'>5.12 Principal ocupación últimos 12 meses</td><td class='values'>0 = Ninguna<br>1 = Ama de casa<br>2 = Estudiante<br>3 = Profesional (ingeniero, doctor, etc.)<br>4 = Técnico (inspector, distribuidor, etc.)<br>5 = Trabajador del sector educativo<br>6 = Trabajador en artes, deportes, entretenimiento<br>7 = Alto funcionario<br>8 = Trabajador en agricultura, ganadería<br>9 = Oficial o supervisor en industria<br>10 = Artesano o trabajador industrial<br>11 = Ayudante u obrero industrial<br>12 = Operador de máquinas o vehículos<br>13 = Trabajador de artes y oficios<br>14 = Director, coordinador o supervisor<br>15 = Trabajador apoyo actividades administrativas<br>16 = Trabajador en servicios, comercios<br>17 = Trabajador en la calle<br>18 = Trabajador en servicios domésticos<br>19 = Militar, policía, vigilante o servicios de protección<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P05D13</td><td>smallint</td><td align='left'>5.13 Razón por la que no recibe salario</td><td class='values'>1 = Es ama de casa<br>2 = Ha buscado pero no encuentra trabajo<br>3 = Trabaja en negocios de familia sin remuneración<br>4 = Trabaja sin remuneración en negocios no familiares<br>5 = Estudia o se capacita<br>6 = Está retirado o demasiado viejo para trabajar<br>7 = Mala salud<br>8 = Otras causas<br></td></tr>
+	<tr class='tb_r'><td>P05D14</td><td>smallint</td><td align='left'>5.14 Preocupación por perder empleo en próximos 12 meses</td><td class='values'>1 = Extremadamente preocupado<br>2 = Muy preocupado<br>3 = Preocupado<br>4 = Un poco preocupado<br>5 = Nada preocupado<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion6</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P06D01</td><td>smallint</td><td align='left'>6.1 Consideración de su salud</td><td class='values'>1 = Muy buena<br>2 = Buena<br>3 = Regular<br>4 = Mala<br>5 = Muy mala<br></td></tr>
+	<tr class='tb_r'><td>P06D02</td><td>smallint</td><td align='left'>6.2 Dificultad de desplazamiento últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D03</td><td>smallint</td><td align='left'>6.3 Dificultad de realizar actividades intensas últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D04</td><td>smallint</td><td align='left'>6.4 Dificultad para cuidado personal últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D05</td><td>smallint</td><td align='left'>6.5 Dificultad para mantener aspecto general últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D06</td><td>smallint</td><td align='left'>6.6 Dificultad para alimentarse a sí mismo últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D07</td><td>smallint</td><td align='left'>6.7 Molestia o dolor físico últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Poco<br>3 = Moderado<br>4 = Severo<br>5 = Extremo<br></td></tr>
+	<tr class='tb_r'><td>P06D08</td><td>smallint</td><td align='left'>6.8 Incomodidad o malestar físico últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Poco<br>3 = Moderado<br>4 = Severo<br>5 = Extremo<br></td></tr>
+	<tr class='tb_r'><td>P06D09</td><td>smallint</td><td align='left'>6.9 Dificultad en vida diaria debido al dolor últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Poco<br>3 = Moderado<br>4 = Severo<br>5 = Extremo<br></td></tr>
+	<tr class='tb_r'><td>P06D10</td><td>smallint</td><td align='left'>6.10 Dificultad para concentrarse últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D11</td><td>smallint</td><td align='left'>6.11 Dificultad para aprender nuevas tareas últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D12</td><td>smallint</td><td align='left'>6.12 Dificultad para mantener relaciones personales últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D13</td><td>smallint</td><td align='left'>6.13 Dificultad para entenderse con otras personas últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D14</td><td>smallint</td><td align='left'>6.14 Dificultad para realizar su trabajo últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D15</td><td>smallint</td><td align='left'>6.15 Dificultad para dormir últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D16</td><td>smallint</td><td align='left'>6.16 Dificultad por no sentirse descansado o fresco últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D17</td><td>smallint</td><td align='left'>6.17 Dificultad para sentirse triste, decaído últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P06D18</td><td>smallint</td><td align='left'>6.18 Problemas de angustia o ansiedad últimos 30 días</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion7</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P07D0101</td><td>smallint</td><td align='left'>7.1.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0102</td><td>smallint</td><td align='left'>7.1.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0201</td><td>smallint</td><td align='left'>7.2.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0202</td><td>smallint</td><td align='left'>7.2.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0301</td><td>smallint</td><td align='left'>7.3.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0302</td><td>smallint</td><td align='left'>7.3.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0401</td><td>smallint</td><td align='left'>7.4.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0402</td><td>smallint</td><td align='left'>7.4.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0501</td><td>smallint</td><td align='left'>7.5.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0502</td><td>smallint</td><td align='left'>7.5.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0601</td><td>smallint</td><td align='left'>7.6.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0602</td><td>smallint</td><td align='left'>7.6.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0701</td><td>smallint</td><td align='left'>7.7.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0702</td><td>smallint</td><td align='left'>7.7.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0801</td><td>smallint</td><td align='left'>7.8.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0802</td><td>smallint</td><td align='left'>7.8.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0901</td><td>smallint</td><td align='left'>7.9.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D0902</td><td>smallint</td><td align='left'>7.9.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1001</td><td>smallint</td><td align='left'>7.10.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1002</td><td>smallint</td><td align='left'>7.10.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1101</td><td>smallint</td><td align='left'>7.11.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1102</td><td>smallint</td><td align='left'>7.11.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1201</td><td>smallint</td><td align='left'>7.12.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1202</td><td>smallint</td><td align='left'>7.12.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1301</td><td>smallint</td><td align='left'>7.13.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1302</td><td>smallint</td><td align='left'>7.13.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1401</td><td>smallint</td><td align='left'>7.14.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1402</td><td>smallint</td><td align='left'>7.14.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1501</td><td>smallint</td><td align='left'>7.15.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1502</td><td>smallint</td><td align='left'>7.15.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1601</td><td>smallint</td><td align='left'>7.16.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1602</td><td>smallint</td><td align='left'>7.16.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1701</td><td>smallint</td><td align='left'>7.17.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1702</td><td>smallint</td><td align='left'>7.17.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1801</td><td>smallint</td><td align='left'>7.18.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1802</td><td>smallint</td><td align='left'>7.18.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1901</td><td>smallint</td><td align='left'>7.19.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D1902</td><td>smallint</td><td align='left'>7.19.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D2001</td><td>smallint</td><td align='left'>7.20.1 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+	<tr class='tb_r'><td>P07D2002</td><td>smallint</td><td align='left'>7.20.2 Viñetas para describir el estado de salud (ver panel)</td><td class='values'>1 = Ninguno<br>2 = Leve<br>3 = Moderado<br>4 = Severo<br>5 = Extremo/imposible de realizar<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion8</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D01</td><td>smallint</td><td align='left'>8.1 Fuma actualmente</td><td class='values'>1 = Sí<br>2 = No/nunca<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P08D02</td><td>smallint</td><td align='left'>8.2 Fuma diariamente</td><td class='values'>1 = Sí<br>2 = No/nunca<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P08D0301</td><td>smallint</td><td align='left'>8.3.1 Consumo promedio al día (cigarros de marca)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0302</td><td>smallint</td><td align='left'>8.3.2 Consumo promedio al día (cigarros enrollados a mano)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0303</td><td>smallint</td><td align='left'>8.3.3 Consumo promedio al día (pipas cargadas de tabaco)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0304</td><td>smallint</td><td align='left'>8.3.4 Consumo promedio al día (otro)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0305</td><td>varchar(60)</td><td align='left'>8.3.5 Consumo promedio al día (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0306</td><td>smallint</td><td align='left'>8.3.6 Consumo promedio al día (se niega)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0307</td><td>smallint</td><td align='left'>8.3.7 Consumo promedio al día (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0401</td><td>smallint</td><td align='left'>8.4.1 Tiempo de fumar diario (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0402</td><td>smallint</td><td align='left'>8.4.2 Tiempo de fumar diario (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0403</td><td>smallint</td><td align='left'>8.4.3 Tiempo de fumar diario (se niega)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D0404</td><td>smallint</td><td align='left'>8.4.4 Tiempo de fumar diario (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D05</td><td>smallint</td><td align='left'>8.5 Consumo de bebidas alcohólicas</td><td class='values'>1 = Sí<br>2 = No/nunca<br></td></tr>
+	<tr class='tb_r'><td>P08D06</td><td>smallint</td><td align='left'>8.6 Veces que tomó 5 copas o más en el último mes</td><td class='values'>88 = Se niega<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P08D07</td><td>smallint</td><td align='left'>8.7 Raciones de fruta al día</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D08</td><td>smallint</td><td align='left'>8.8 Raciones de verduras al día</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P08D09</td><td>smallint</td><td align='left'>8.9 Frecuencia de uso de cinturón de seguridad</td><td class='values'>1 = Siempre<br>2 = Casi siempre<br>3 = A veces<br>4 = Raramente<br>5 = Nunca<br>6 = No maneja ni viaja<br>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion9</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D01</td><td>smallint</td><td align='left'>9.1 Diagnóstico de artritis</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D02</td><td>smallint</td><td align='left'>9.2 Tratamiento para artritis</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D03</td><td>smallint</td><td align='left'>9.3 Medicamento para artritis en las últimas 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D0401</td><td>varchar(60)</td><td align='left'>9.4.1 Medicinas para artritis (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D0402</td><td>smallint</td><td align='left'>9.4.2 Medicinas para artritis (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D0403</td><td>smallint</td><td align='left'>9.4.3 Medicinas para artritis (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0404</td><td>smallint</td><td align='left'>9.4.4 Medicinas para artritis (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0405</td><td>varchar(60)</td><td align='left'>9.4.5 Medicinas para artritis (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D0406</td><td>smallint</td><td align='left'>9.4.6 Medicinas para artritis (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D0407</td><td>smallint</td><td align='left'>9.4.7 Medicinas para artritis (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0408</td><td>smallint</td><td align='left'>9.4.8 Medicinas para artritis (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0501</td><td>smallint</td><td align='left'>9.5.1 Padecimientos últimos 12 meses (dolor, molestia en articulaciones por más de un mes)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0502</td><td>smallint</td><td align='left'>9.5.2 Padecimientos últimos 12 meses (endurecimiento de articulaciones por más de 30 minutos)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D0503</td><td>smallint</td><td align='left'>9.5.3 Padecimientos últimos 12 meses (endurecimiento de articulaciones que se quita después de moverlas)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D06</td><td>smallint</td><td align='left'>9.6 Padecimiento de dolores de espalda</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D07</td><td>smallint</td><td align='left'>9.7 Días con dolores de espalda en los últimos 30 días</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D08</td><td>smallint</td><td align='left'>9.8 Diagnóstico de angina de pecho</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D09</td><td>smallint</td><td align='left'>9.9 Tratamiento de angina de pecho</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D10</td><td>smallint</td><td align='left'>9.10 Medicamento o tratamiento de angina de pecho en las últimas 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D1101</td><td>varchar(60)</td><td align='left'>9.11.1 Medicinas para angina de pecho (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1102</td><td>smallint</td><td align='left'>9.11.2 Medicinas para angina de pecho (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1103</td><td>smallint</td><td align='left'>9.11.3 Medicinas para angina de pecho (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1104</td><td>smallint</td><td align='left'>9.11.4 Medicinas para angina de pecho (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1105</td><td>varchar(60)</td><td align='left'>9.11.5 Medicinas para angina de pecho (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1106</td><td>smallint</td><td align='left'>9.11.6 Medicinas para angina de pecho (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1107</td><td>smallint</td><td align='left'>9.11.7 Medicinas para angina de pecho (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1108</td><td>smallint</td><td align='left'>9.11.8 Medicinas para angina de pecho (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1201</td><td>smallint</td><td align='left'>9.12.1 Padecimientos últimos 12 meses (dolor o malestar en pecho cuándo camina rápido)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P09D1202</td><td>smallint</td><td align='left'>9.12.2 Padecimientos últimos 12 meses (dolor o malestar en pecho cuándo camina normal)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P09D13</td><td>smallint</td><td align='left'>9.13 Acción que realiza cuando siente dolor o malestar al caminar</td><td class='values'>1 = Se detiene o camina más despacio<br>2 = Continúa caminando después de tomar medicina<br>3 = Continúa caminando<br></td></tr>
+	<tr class='tb_r'><td>P09D14</td><td>smallint</td><td align='left'>9.14 Si al dejar de caminar el dolor desaparece</td><td class='values'>1 = Desaparece<br>2 = No desaparece<br></td></tr>
+	<tr class='tb_r'><td>P09D1501</td><td>smallint</td><td align='left'>9.15.1 Lugar del cuerpo donde siente dolor (arriba o a la mitad del pecho)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1502</td><td>smallint</td><td align='left'>9.15.2 Lugar del cuerpo donde siente dolor (abajo del pecho)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1503</td><td>smallint</td><td align='left'>9.15.3 Lugar del cuerpo donde siente dolor (en el brazo izquierdo)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1504</td><td>smallint</td><td align='left'>9.15.4 Lugar del cuerpo donde siente dolor (otro)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1505</td><td>varchar(60)</td><td align='left'>9.15.5 Lugar del cuerpo donde siente dolor (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D16</td><td>smallint</td><td align='left'>9.16 Diagnóstico de asma</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D17</td><td>smallint</td><td align='left'>9.17 Tratamiento para asma</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D18</td><td>smallint</td><td align='left'>9.18 Medicamento para asma</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D1901</td><td>varchar(60)</td><td align='left'>9.19.1 Medicinas para asma (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1902</td><td>smallint</td><td align='left'>9.19.2 Medicinas para asma (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1903</td><td>smallint</td><td align='left'>9.19.3 Medicinas para asma (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1904</td><td>smallint</td><td align='left'>9.19.4 Medicinas para asma (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1905</td><td>varchar(60)</td><td align='left'>9.19.5 Medicinas para asma (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1906</td><td>smallint</td><td align='left'>9.19.6 Medicinas para asma (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D1907</td><td>smallint</td><td align='left'>9.19.7 Medicinas para asma (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D1908</td><td>smallint</td><td align='left'>9.19.8 Medicinas para asma (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2001</td><td>smallint</td><td align='left'>9.20.1 Padecimientos últimos 12 meses (ataques de jadeos o silbido en la respiración)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2002</td><td>smallint</td><td align='left'>9.20.2 Padecimientos últimos 12 meses (ataques de jadeos después de ejercicio)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2003</td><td>smallint</td><td align='left'>9.20.3 Padecimientos últimos 12 meses (sensación de pecho oprimido)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D21</td><td>smallint</td><td align='left'>9.21 Sensación de pecho oprimido en la mañana</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D22</td><td>smallint</td><td align='left'>9.22 Ataque de respiración agitada</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D23</td><td>smallint</td><td align='left'>9.23 Diagnóstico de depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D24</td><td>smallint</td><td align='left'>9.24 Tratamiento para depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D25</td><td>smallint</td><td align='left'>9.25 Medicamento para depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D2601</td><td>varchar(60)</td><td align='left'>9.26.1 Medicinas para depresión (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D2602</td><td>smallint</td><td align='left'>9.26.2 Medicinas para depresión (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D2603</td><td>smallint</td><td align='left'>9.26.3 Medicinas para depresión (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2604</td><td>smallint</td><td align='left'>9.26.4 Medicinas para depresión (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2605</td><td>varchar(60)</td><td align='left'>9.26.5 Medicinas para depresión (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D2606</td><td>smallint</td><td align='left'>9.26.6 Medicinas para depresión (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D2607</td><td>smallint</td><td align='left'>9.26.7 Medicinas para depresión (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D2608</td><td>smallint</td><td align='left'>9.26.8 Medicinas para depresión (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D27</td><td>smallint</td><td align='left'>9.27 Si ha tenido un periodo de depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D28</td><td>smallint</td><td align='left'>9.28 Duración de periodo de depresión mayor a 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D29</td><td>smallint</td><td align='left'>9.29 Lapsos de depresión durante el periodo (mayor parte del día)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D30</td><td>smallint</td><td align='left'>9.30 Pérdida de apetito durante el periodo de depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D31</td><td>smallint</td><td align='left'>9.31 Disminución de capacidad de pensar durante el periodo de depresión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D32</td><td>smallint</td><td align='left'>9.32 Periodo de pérdida de interés</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D33</td><td>smallint</td><td align='left'>9.33 Duración de periodo de pérdida de interés mayor a 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D34</td><td>smallint</td><td align='left'>9.34 Lapsos de pérdida de interés durante el periodo (mayor parte del día)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D35</td><td>smallint</td><td align='left'>9.35 Pérdida de apetito durante el periodo de pérdida de interés</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D36</td><td>smallint</td><td align='left'>9.36 Disminución de capacidad de pensar durante el periodo de pérdida de interés</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D37</td><td>smallint</td><td align='left'>9.37 Si ha tenido un periodo de disminución de energía</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D38</td><td>smallint</td><td align='left'>9.38 Duración de periodo de disminución de energía mayor a 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D39</td><td>smallint</td><td align='left'>9.39 Lapsos de disminución de energía durante el periodo (mayor parte del día)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D40</td><td>smallint</td><td align='left'>9.40 Pérdida de apetito durante el periodo de disminución de energía</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D41</td><td>smallint</td><td align='left'>9.41 Disminución de capacidad de pensar durante el periodo de disminución de energía</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D42</td><td>smallint</td><td align='left'>9.42 Si le han diagnosticado diabetes</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D4301</td><td>smallint</td><td align='left'>9.43.1 Tiempo que ha pasado desde que le diagnosticaron diabetes (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4302</td><td>smallint</td><td align='left'>9.43.2 Tiempo que ha pasado desde que le diagnosticaron diabetes (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4303</td><td>smallint</td><td align='left'>9.43.3 Tiempo que ha pasado desde que le diagnosticaron diabetes (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D44</td><td>smallint</td><td align='left'>9.44 Si lleva alguna dieta para el control de la diabetes</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D4501</td><td>smallint</td><td align='left'>9.45.1 Tiempo de seguir dieta de diabetes (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4502</td><td>smallint</td><td align='left'>9.45.2 Tiempo de seguir dieta de diabetes (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4503</td><td>smallint</td><td align='left'>9.45.3 Tiempo de seguir dieta de diabetes (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D46</td><td>smallint</td><td align='left'>9.46 Si toma píldoras o insulina para el control de diabetes</td><td class='values'>1 = Insulina<br>2 = Píldoras<br>3 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D4701</td><td>smallint</td><td align='left'>9.47.1 Tiempo de tomar insulina o píldoras (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4702</td><td>smallint</td><td align='left'>9.47.2 Tiempo de tomar insulina o píldoras (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4703</td><td>smallint</td><td align='left'>9.47.3 Tiempo de tomar insulina o píldoras (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4801</td><td>varchar(60)</td><td align='left'>9.48.1 Medicinas para diabetes (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4802</td><td>smallint</td><td align='left'>9.48.2 Medicinas para diabetes (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4803</td><td>smallint</td><td align='left'>9.48.3 Medicinas para diabetes (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D4804</td><td>smallint</td><td align='left'>9.48.4 Medicinas para diabetes (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D4805</td><td>varchar(60)</td><td align='left'>9.48.5 Medicinas para diabetes (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4806</td><td>smallint</td><td align='left'>9.48.6 Medicinas para diabetes (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D4807</td><td>smallint</td><td align='left'>9.48.7 Medicinas para diabetes (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D4808</td><td>smallint</td><td align='left'>9.48.8 Medicinas para diabetes (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D49</td><td>smallint</td><td align='left'>9.49 Si le han diagnosticado hipertensión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D5001</td><td>smallint</td><td align='left'>9.50.1 Tiempo que ha pasado desde que le diagnosticaron hipertensión (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5002</td><td>smallint</td><td align='left'>9.50.2 Tiempo que ha pasado desde que le diagnosticaron hipertensión (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5003</td><td>smallint</td><td align='left'>9.50.3 Tiempo que ha pasado desde que le diagnosticaron hipertensión (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D51</td><td>smallint</td><td align='left'>9.51 Si lleva alguna dieta para el control de la hipertensión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D5201</td><td>smallint</td><td align='left'>9.52.1 Tiempo de seguir dieta de hipertensión (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5202</td><td>smallint</td><td align='left'>9.52.2 Tiempo de seguir dieta de hipertensión (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5203</td><td>smallint</td><td align='left'>9.52.3 Tiempo de seguir dieta de hipertensión (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D53</td><td>smallint</td><td align='left'>9.53 Si toma alguna medicina para el control de la hipertensión</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D5401</td><td>smallint</td><td align='left'>9.54.1 Tiempo de tomar medicina para hipertensión (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5402</td><td>smallint</td><td align='left'>9.54.2 Tiempo de tomar medicina para hipertensión (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5403</td><td>smallint</td><td align='left'>9.54.3 Tiempo de tomar medicina para hipertensión (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5501</td><td>varchar(60)</td><td align='left'>9.55.1 Medicinas para hipertensión (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5502</td><td>smallint</td><td align='left'>9.55.2 Medicinas para hipertensión (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5503</td><td>smallint</td><td align='left'>9.55.3 Medicinas para hipertensión (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D5504</td><td>smallint</td><td align='left'>9.55.4 Medicinas para hipertensión (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D5505</td><td>varchar(60)</td><td align='left'>9.55.5 Medicinas para hipertensión (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5506</td><td>smallint</td><td align='left'>9.55.6 Medicinas para hipertensión (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5507</td><td>smallint</td><td align='left'>9.55.7 Medicinas para hipertensión (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D5508</td><td>smallint</td><td align='left'>9.55.8 Medicinas para hipertensión (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D56</td><td>smallint</td><td align='left'>9.56 Si le han diagnosticado nivel alto de colesterol</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D5701</td><td>smallint</td><td align='left'>9.57.1 Tiempo que ha pasado desde que le diagnosticaron nivel alto de colesterol (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5702</td><td>smallint</td><td align='left'>9.57.2 Tiempo que ha pasado desde que le diagnosticaron nivel alto de colesterol (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5703</td><td>smallint</td><td align='left'>9.57.3 Tiempo que ha pasado desde que le diagnosticaron nivel alto de colesterol (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D58</td><td>smallint</td><td align='left'>9.58 Si lleva alguna dieta para disminuir el nivel alto de colesterol</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D5901</td><td>smallint</td><td align='left'>9.59.1 Tiempo de seguir dieta de colesterol (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5902</td><td>smallint</td><td align='left'>9.59.2 Tiempo de seguir dieta de colesterol (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D5903</td><td>smallint</td><td align='left'>9.59.3 Tiempo de seguir dieta de colesterol (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D60</td><td>smallint</td><td align='left'>9.60 Si toma alguna medicina para disminuir el nivel alto de colesterol</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D6101</td><td>smallint</td><td align='left'>9.61.1 Tiempo de tomar medicina para colesterol (meses)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6102</td><td>smallint</td><td align='left'>9.61.2 Tiempo de tomar medicina para colesterol (años)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6103</td><td>smallint</td><td align='left'>9.61.3 Tiempo de tomar medicina para colesterol (no sabe)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6201</td><td>varchar(60)</td><td align='left'>9.62.1 Medicinas para colesterol (nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6202</td><td>smallint</td><td align='left'>9.62.2 Medicinas para colesterol (no sabe nombre medicina 1)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6203</td><td>smallint</td><td align='left'>9.62.3 Medicinas para colesterol (medicina 1 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D6204</td><td>smallint</td><td align='left'>9.62.4 Medicinas para colesterol (mostró medicina 1)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D6205</td><td>varchar(60)</td><td align='left'>9.62.5 Medicinas para colesterol (nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6206</td><td>smallint</td><td align='left'>9.62.6 Medicinas para colesterol (no sabe nombre medicina 2)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P09D6207</td><td>smallint</td><td align='left'>9.62.7 Medicinas para colesterol (medicina 2 prescrita por médico)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D6208</td><td>smallint</td><td align='left'>9.62.8 Medicinas para colesterol (mostró medicina 2)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P09D63</td><td>smallint</td><td align='left'>9.63 Último examen de la vista</td><td class='values'>1 = Dentro de los últimos 12 meses<br>2 = De 1 a 2 años<br>3 = De 3 a 4 años<br>4 = Hace 5 años<br>5 = Hace más de 5 años<br>6 = Nunca<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D64</td><td>smallint</td><td align='left'>9.64 Uso de anteojos o lentes de contacto</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P09D65</td><td>smallint</td><td align='left'>9.65 Dificultad para ver a 20 metros con anteojos</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D66</td><td>smallint</td><td align='left'>9.66 Dificultad para ver a un brazo de distancia con anteojos</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D67</td><td>smallint</td><td align='left'>9.67 Dificultad para ver a 20 metros sin anteojos</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D68</td><td>smallint</td><td align='left'>9.68 Dificultad para ver a un brazo de distancia sin anteojos</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D69</td><td>smallint</td><td align='left'>9.69 Dificultad para ver a 20 metros</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D70</td><td>smallint</td><td align='left'>9.70 Dificultad para ver a un brazo de distancia</td><td class='values'>1 = Ninguna<br>2 = Poca<br>3 = Regular<br>4 = Severa<br>5 = Extrema/no puede hacerlo<br></td></tr>
+	<tr class='tb_r'><td>P09D71</td><td>smallint</td><td align='left'>9.71 Vacuna contra influenza año pasado</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion10</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D01</td><td>smallint</td><td align='left'>10.1 Última vez que le hicieron un examen cervical</td><td class='values'>1 = Dentro de los últimos 12 meses<br>2 = De 1 a 3 años<br>3 = De 4 a 5 años<br>4 = Más de 5 años<br>5 = Nunca se ha hecho el examen<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D02</td><td>smallint</td><td align='left'>10.2 Última vez que le hicieron el Papanicolaou (PAP)</td><td class='values'>1 = Dentro de los últimos 12 meses<br>2 = De 1 a 3 años<br>3 = De 4 a 5 años<br>4 = Más de 5 años<br>5 = Nunca se ha hecho el examen<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D03</td><td>smallint</td><td align='left'>10.3 Resultado de la última prueba de PAP</td><td class='values'>1 = Negativo<br>2 = Positivo (virus del papiloma humano)<br>3 = Positivo, displasia<br>4 = Positivo, cáncer<br>5 = No recibió los resultados<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D0301</td><td>smallint</td><td align='left'>10.3.1 La enviaron a una clínica de Displasias o Colposcopía</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D0302</td><td>smallint</td><td align='left'>10.3.2 Tratamiento recibido en la clínica</td><td class='values'>1 = Ninguno<br>2 = Sólo medicamentos<br>3 = Conización<br>4 = Electrocirugía<br>5 = Histerectomía<br>6 = Recibió tratamiento, pero no sabe el nombre<br></td></tr>
+	<tr class='tb_r'><td>P10D04</td><td>smallint</td><td align='left'>10.4 Última vez que le hicieron una mamografía</td><td class='values'>1 = Dentro de los últimos 12 meses<br>2 = De 1 a 3 años<br>3 = De 4 a 5 años<br>4 = Más de 5 años<br>5 = Nunca se ha hecho el examen<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D05</td><td>smallint</td><td align='left'>10.5 Hijo nacido vivo en los últimos 5 años</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P10D06</td><td>varchar(100)</td><td align='left'>10.6 Nombre último hijo nacido vivo en los últimos 5 años</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D0701</td><td>smallint</td><td align='left'>10.7.1 Fecha de nacimiento último hijo en los últimos 5 años (día)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D0702</td><td>smallint</td><td align='left'>10.7.2 Fecha de nacimiento último hijo en los últimos 5 años (mes)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D0703</td><td>smallint</td><td align='left'>10.7.3 Fecha de nacimiento último hijo en los últimos 5 años (año)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D08</td><td>smallint</td><td align='left'>10.8 Si durante el embarazo acudió a un profesional</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D09</td><td>smallint</td><td align='left'>10.9 Veces durante el embarazo que visitó a un doctor</td><td class='values'>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D10</td><td>smallint</td><td align='left'>10.10 Número de meses de embarazo que llevaba cuando visitó por primera vez al médico</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1101</td><td>smallint</td><td align='left'>10.11.1 Durante el embarazo (le tomaron la presión arterial)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1102</td><td>smallint</td><td align='left'>10.11.2 Durante el embarazo (le hicieron análisis de sangre)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1103</td><td>smallint</td><td align='left'>10.11.3 Durante el embarazo (se le hizo examen de orina)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1104</td><td>smallint</td><td align='left'>10.11.4 Durante el embarazo (le hicieron un ultrasonido)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1105</td><td>smallint</td><td align='left'>10.11.5 Durante el embarazo (la vacunaron contra el tétanos)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1201</td><td>smallint</td><td align='left'>10.12.1 Persona que la asistió en el parto (doctor)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1202</td><td>smallint</td><td align='left'>10.12.2 Persona que la asistió en el parto (enfermera o auxiliar de enfermera)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1203</td><td>smallint</td><td align='left'>10.12.3 Persona que la asistió en el parto (partera)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1204</td><td>smallint</td><td align='left'>10.12.4 Persona que la asistió en el parto (pariente o amigo)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1205</td><td>smallint</td><td align='left'>10.12.5 Persona que la asistió en el parto (otro)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1206</td><td>varchar(60)</td><td align='left'>10.12.6 Persona que la asistió en el parto (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D1207</td><td>smallint</td><td align='left'>10.12.7 Persona que la asistió en el parto (nadie)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D1301</td><td>smallint</td><td align='left'>10.13.1 Lugar dónde dio a luz a su hijo</td><td class='values'>1 = En casa<br>2 = En hospital o clínica del IMSS<br>3 = En hospital o clínica del ISSSTE<br>4 = En hospital o clínica de la SSA<br>5 = En centro de salud de la SSA<br>6 = En hospital o clínica privada<br>7 = En otro tipo de centro asistencial de salud<br>8 = Fuera (campo, transporte, calle, mercado, etc.)<br></td></tr>
+	<tr class='tb_r'><td>P10D1302</td><td>varchar(60)</td><td align='left'>10.13.2 Lugar dónde dio a luz a su hijo (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D14</td><td>smallint</td><td align='left'>10.14 Si el hijo ha tenido diarrea hijo en las últimas 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>3 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D15</td><td>smallint</td><td align='left'>10.15 Duración de cuadro de diarrea hijo</td><td class='values'>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D16</td><td>smallint</td><td align='left'>10.16 Suministro de líquidos durante el cuadro de diarrea</td><td class='values'>1 = Más de lo acostumbrado<br>2 = Más o menos lo mismo<br>3 = Menos de lo acostumbrado<br>4 = Nada de beber<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D17</td><td>smallint</td><td align='left'>10.17 Suministro de suero durante el último cuadro de diarrea</td><td class='values'>1 = Sí, Vida Suero Oral<br>2 = Sí suero (cualquier tipo)<br>3 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D18</td><td>smallint</td><td align='left'>10.18 Tuvo hijo enfermedad con tos en las últimas 2 semanas</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D19</td><td>smallint</td><td align='left'>10.19 Si el hijo respiró más rápido de lo acostumbrado durante su enfermedad con tos</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D20</td><td>smallint</td><td align='left'>10.20 Si el hijo tuvo dificultad para respirar durante su enfermedad con tos</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D2101</td><td>smallint</td><td align='left'>10.21.1 Ayuda o asistencia para hijo durante enfermedad con tos</td><td class='values'>1 = No buscó ayuda o asistencia<br>2 = En un hopital o clínica del IMSS<br>3 = En un hopital o clínica del ISSSTE<br>4 = En un hopital o clínica de la SSA<br>5 = En un centro de salud de la SSA<br>6 = En un hospital o clínica privada<br>7 = En otro tipo de centro asistencial de salud<br>8 = En una farmacia<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D2102</td><td>varchar(60)</td><td align='left'>10.21.2 Ayuda o asistencia para hijo durante enfermedad con tos (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P10D22</td><td>smallint</td><td align='left'>10.22 Si recibió medicina para la enfermedad con tos de su hijo</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D2301</td><td>smallint</td><td align='left'>10.23.1 Medicina para la tos que tomó su hijo</td><td class='values'>1 = Antibiótico<br>2 = Aspirina<br>3 = Ibuprofeno<br>4 = Paracetamol<br>5 = Remedios caseros / yerbas medicinales<br>6 = Otro<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P10D2302</td><td>varchar(60)</td><td align='left'>10.23.2 Medicina para la tos que tomó su hijo (especifique)</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion11_vis</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td><b>id_vis</b></td><td><b>smallint</b></td><td align='left'><b>Número de visita</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D0301</td><td>smallint</td><td align='left'>11.3.1 Fecha de visita (día)</td><td class='values'>99 = No recuerda día<br></td></tr>
+	<tr class='tb_r'><td>P11D0302</td><td>smallint</td><td align='left'>11.3.2 Fecha de visita (mes)</td><td class='values'>99 = No recuerda mes<br></td></tr>
+	<tr class='tb_r'><td>P11D0303</td><td>smallint</td><td align='left'>11.3.3 Fecha de visita (año)</td><td class='values'>9999 = No recuerda año<br></td></tr>
+	<tr class='tb_r'><td>P11D0401</td><td>smallint</td><td align='left'>11.4.1 Razón principal de asistencia médica</td><td class='values'>1 = Chequeo general<br>2 = Fiebre alta, diarrea severa<br>3 = Tos, gripe, catarro, bronquitis, neumonía<br>4 = Vacunación<br>5 = Consulta prenatal<br>6 = Parto<br>7 = Planificación familiar<br>8 = Cuidado dental<br>9 = Artritis<br>10 = Diabetes<br>11 = Hipertensión<br>12 = Cáncer<br>13 = Asma<br>14 = Mal del corazón<br>15 = Lesión - accidente<br>16 = Cirugía menor<br>17 = Otro (especifique)<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D0402</td><td>varchar(60)</td><td align='left'>11.4.2 Razón principal de asistencia médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D0501</td><td>smallint</td><td align='left'>11.5.1 Lugar de asistencia médica</td><td class='values'>1 = En emergencias del IMSS<br>2 = En un hospital o clínica del IMSS para pacientes externos<br>3 = En emergencias del ISSSTE<br>4 = En un hospital o clínica del ISSSTE para pacientes externos<br>5 = En emergencias del SSA<br>6 = En un hospital o clínica del SSA para pacientes externos<br>7 = En un hospital o clínica privada<br>8 = Con un médico particular (en un consultorio)<br>9 = En la farmacia<br>10 = Otro (especifique)<br>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D0502</td><td>varchar(60)</td><td align='left'>11.5.2 Lugar de asistencia médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D0601</td><td>smallint</td><td align='left'>11.6.1 Personal de atención médica</td><td class='values'>1 = Doctor (incluyendo los especialistas)<br>2 = Enfermera<br>3 = Partera<br>4 = Tradicional practicante de medicina<br>5 = Dentista<br>6 = Fisioterapista o quiropráctico<br>7 = Otro (especifique)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D0602</td><td>varchar(60)</td><td align='left'>11.6.2 Personal de atención médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D0701</td><td>smallint</td><td align='left'>11.7.1 Tiempo de espera para recibir ayuda (horas)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D0702</td><td>smallint</td><td align='left'>11.7.2 Tiempo de espera para recibir ayuda (minutos)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D08</td><td>smallint</td><td align='left'>11.8 Seguimiento de indicaciones médicas</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D0901</td><td>smallint</td><td align='left'>11.9.1 Razón de no seguimiento de indicaciones médicas</td><td class='values'>1 = Falta de dinero<br>2 = Falta de tiempo<br>3 = Falta de transporte<br>4 = No pudo encontrar medicinas<br>5 = Creyó que no era necesario<br>6 = No le dieron ninguna explicación<br>7 = No entendió las indicaciones que le dieron<br>8 = Otro (especifique)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D0902</td><td>varchar(60)</td><td align='left'>11.9.2 Razón de no seguimiento de indicaciones médicas (especifique)</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion11_hos</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td><b>id_hosp</b></td><td><b>smallint</b></td><td align='left'><b>Número de hospitalización</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D1201</td><td>smallint</td><td align='left'>11.12.1 Fecha de hospitalización (día)</td><td class='values'>99 = No recuerda día<br></td></tr>
+	<tr class='tb_r'><td>P11D1202</td><td>smallint</td><td align='left'>11.12.2 Fecha de hospitalización (mes)</td><td class='values'>99 = No recuerda mes<br></td></tr>
+	<tr class='tb_r'><td>P11D1203</td><td>smallint</td><td align='left'>11.12.3 Fecha de hospitalización (año)</td><td class='values'>9999 = No recuerda año<br></td></tr>
+	<tr class='tb_r'><td>P11D1301</td><td>smallint</td><td align='left'>11.13.1 Razón principal de asistencia médica</td><td class='values'>1 = Fiebre alta, diarrea severa<br>2 = Tos, bronquitis, neumonía<br>3 = Parto<br>4 = Cancer - quimioterapia<br>5 = Asma<br>6 = Mal del corazón<br>7 = Lesión - accidente<br>8 = Cirugía<br>9 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D1302</td><td>varchar(60)</td><td align='left'>11.13.2 Razón principal de asistencia médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D1401</td><td>smallint</td><td align='left'>11.14.1 Lugar de asistencia médica</td><td class='values'>1 = En un hospital o clínica del IMSS<br>2 = En un hospital o clínica del ISSSTE<br>3 = En un hospital o clínica de la SSA<br>4 = En un centro de salud de la SSA<br>5 = En un hospital o clínica privada<br>6 = Otro (especifique)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D1402</td><td>varchar(60)</td><td align='left'>11.14.2 Lugar de asistencia médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D1501</td><td>smallint</td><td align='left'>11.15.1 Personal de atención médica</td><td class='values'>1 = Doctor (incluyendo los especialistas)<br>2 = Enfermera<br>3 = Partera<br>4 = Otro (especifique)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D1502</td><td>varchar(60)</td><td align='left'>11.15.2 Personal de atención médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D16</td><td>smallint</td><td align='left'>11.16 Días de hospitalización</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D17</td><td>smallint</td><td align='left'>11.17 Seguimiento de indicaciones médicas</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D1801</td><td>smallint</td><td align='left'>11.18.1 Razón de no seguimiento de indicaciones médicas</td><td class='values'>1 = Falta de dinero<br>2 = Falta de tiempo<br>3 = Falta de transporte<br>4 = No pudo encontrar medicinas<br>5 = Creyó que no era necesario<br>6 = No le dieron ninguna explicación<br>7 = No entendió las indicaciones que le dieron<br>8 = Otro (especifique)<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D1802</td><td>varchar(60)</td><td align='left'>11.18.2 Razón de no seguimiento de indicaciones médicas (especifique)</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion11_gen</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D19</td><td>smallint</td><td align='left'>11.19 Cuándo fue la última vez que requirieron cuidados de salud</td><td class='values'>1 = En los últimos 30 días<br>2 = Entre un mes y menos de 1 año<br>3 = Entre un año y menos de 2 años<br>4 = Entre 2 años y menos de 3 años<br>5 = Entre 3 años y menos de 5 años<br>6 = Hace más de 5 años<br>7 = Nunca requirió atención médica<br></td></tr>
+	<tr class='tb_r'><td>P11D20</td><td>smallint</td><td align='left'>11.20 Persona para quien fue la última atención médica</td><td class='values'>1 = Para mi<br>2 = Para mi hijo<br></td></tr>
+	<tr class='tb_r'><td>P11D21</td><td>smallint</td><td align='left'>11.21 Número disponible de proveedores para última atención médica</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D2201</td><td>smallint</td><td align='left'>11.22.1 Razón principal para requerir atención médica</td><td class='values'>1 = Fiebre alta, diarrea severa, tos<br>2 = Vacunación<br>3 = Consulta prenatal<br>4 = Planificación familiar<br>5 = Parto<br>6 = Artritis<br>7 = Cáncer<br>8 = Asma<br>9 = Mal del corazón<br>10 = Lesión<br>11 = Cirugía menor<br>12 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D2202</td><td>varchar(60)</td><td align='left'>11.22.2 Razón principal para requerir atención médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D23</td><td>smallint</td><td align='left'>11.23 Recibimiento de atención médica</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2401</td><td>smallint</td><td align='left'>11.24.1 Razón de no recibir atención médica (no poder cubrir el costo)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2402</td><td>smallint</td><td align='left'>11.24.2 Razón de no recibir atención médica (falta de transporte)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2403</td><td>smallint</td><td align='left'>11.24.3 Razón de no recibir atención médica (no poder pagar el transporte)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2404</td><td>smallint</td><td align='left'>11.24.4 Razón de no recibir atención médica (medicinas o equipo inadecuado)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2405</td><td>smallint</td><td align='left'>11.24.5 Razón de no recibir atención médica (habilidades del proveedor inadecuadas)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2406</td><td>smallint</td><td align='left'>11.24.6 Razón de no recibir atención médica (recibir mal trato con anterioridad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2407</td><td>smallint</td><td align='left'>11.24.7 Razón de no recibir atención médica (falta de tiempo)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2408</td><td>smallint</td><td align='left'>11.24.8 Razón de no recibir atención médica (no había a donde acudir)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2409</td><td>smallint</td><td align='left'>11.24.9 Razón de no recibir atención médica (creyó que la enfermedad no era grave)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2410</td><td>smallint</td><td align='left'>11.24.10 Razón de no recibir atención médica (solicitó la atención pero se la negaron)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2411</td><td>smallint</td><td align='left'>11.24.11 Razón de no recibir atención médica (otro (especifique))</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D2412</td><td>varchar(60)</td><td align='left'>11.24.12 Razón de no recibir atención médica (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D25</td><td>smallint</td><td align='left'>11.25 Lugar donde le proporcionaron la atención</td><td class='values'>1 = Con el proveedor de cuidados de salud (sin quedar internado)<br>2 = En el hospital, quedando internado<br>3 = En la propia casa<br></td></tr>
+	<tr class='tb_r'><td>P11D26</td><td>smallint</td><td align='left'>11.26 Le recetaron medicina</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D27</td><td>smallint</td><td align='left'>11.27 Medicinas que pudo conseguir</td><td class='values'>1 = Todas<br>2 = La mayor parte<br>3 = Algunas<br>4 = Muy pocas<br>5 = Ninguna<br></td></tr>
+	<tr class='tb_r'><td>P11D2801</td><td>smallint</td><td align='left'>11.28.1 Lugar donde consiguió las medicinas</td><td class='values'>1 = En el mismo hospital<br>2 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D2802</td><td>varchar(60)</td><td align='left'>11.28.2 Lugar donde consiguió las medicinas (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D2901</td><td>smallint</td><td align='left'>11.29.1 Razón por la que no consiguió las medicinas</td><td class='values'>1 = No las pudo pagar<br>2 = No las encontró todas<br>3 = No creyó que las necesitara todas<br>4 = Se empezó a sentir mejor<br>5 = Algunas medicinas las tenía en casa<br>6 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D2902</td><td>varchar(60)</td><td align='left'>11.29.2 Razón por la que no consiguió las medicinas (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D30</td><td>smallint</td><td align='left'>11.30 Facilidad para conseguir las medicinas</td><td class='values'>1 = Muy fácil<br>2 = Fácil<br>3 = Regular<br>4 = Difícil<br>5 = Muy difícil<br></td></tr>
+	<tr class='tb_r'><td>P11D31</td><td>smallint</td><td align='left'>11.31 Nivel de satisfacción con proveedor de servicios de salud</td><td class='values'>1 = Muy satisfecho(a)<br>2 = Medianamente satisfecho(a)<br>3 = Ni satisfecho(a) ni insatisfecho(a)<br>4 = Medianamente insatisfecho(a)<br>5 = Muy insatisfecho(a)<br></td></tr>
+	<tr class='tb_r'><td>P11D3201</td><td>smallint</td><td align='left'>11.32.1 Dificultad con los organismos de salud (obtener exenciones de pago o tarifas especiales)</td><td class='values'>1 = Si<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D3202</td><td>smallint</td><td align='left'>11.32.2 Dificultad con los organismos de salud (llenar formatos o solicitudes)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D3203</td><td>smallint</td><td align='left'>11.32.3 Dificultad con los organismos de salud (conocer beneficios de seguro de gastos médicos)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D3204</td><td>smallint</td><td align='left'>11.32.4 Dificultad con los organismos de salud (solicitar reembolso)</td><td class='values'>1 = Sí<br>2 = No<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D33</td><td>smallint</td><td align='left'>11.33 Internado en los últimos 12 meses</td><td class='values'>1 = Sí, internado en un hospital<br>2 = Sí, institución de cuidados de largo plazo<br>3 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D34</td><td>smallint</td><td align='left'>11.34 Hijo de 12 años o menos internado en los últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>3 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D35</td><td>smallint</td><td align='left'>11.35 Sexo del niño(a) internado</td><td class='values'>1 = Hombre<br>2 = Mujer<br></td></tr>
+	<tr class='tb_r'><td>P11D3601</td><td>smallint</td><td align='left'>11.36.1 Fecha de nacimiento del niño(a) internado (dia)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D3602</td><td>smallint</td><td align='left'>11.36.2 Fecha de nacimiento del niño(a) internado (mes)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D3603</td><td>smallint</td><td align='left'>11.36.3 Fecha de nacimiento del niño(a) internado (año)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D37</td><td>smallint</td><td align='left'>11.37 Tratamiento en los últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D38</td><td>smallint</td><td align='left'>11.38 Acompañó a hijo de 12 años o menos a consulta médica en los últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br>3 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D39</td><td>smallint</td><td align='left'>11.39 Sexo del niño(a) al que acompañó</td><td class='values'>1 = Hombre<br>2 = Mujer<br></td></tr>
+	<tr class='tb_r'><td>P11D4001</td><td>smallint</td><td align='left'>11.40.1 Fecha de nacimiento del niño(a) que acompañó (día)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4002</td><td>smallint</td><td align='left'>11.40.2 Fecha de nacimiento del niño(a) que acompañó (mes)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4003</td><td>smallint</td><td align='left'>11.40.3 Fecha de nacimiento del niño(a) que acompañó (año)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D41</td><td>varchar(80)</td><td align='left'>11.41 Nombre del proveedor de servicios de salud al que acudió en los últimos 12 meses</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4201</td><td>smallint</td><td align='left'>11.42.1 A qué institución pertenece el último proveedor de servicios de salud visitado</td><td class='values'>1 = SSA<br>2 = SSA Seguro Popular<br>3 = IMSS<br>4 = IMSS-Oportunidades<br>5 = ISSSTE<br>6 = Iniciativa privada<br>7 = PEMEX<br>8 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D4202</td><td>varchar(60)</td><td align='left'>11.42.2 A qué institución pertenece el último proveedor de servicios de salud visitado (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D43</td><td>smallint</td><td align='left'>11.43 Días a la semana que están abiertas las instalaciones del último proveedor de servicios de salud visitado</td><td class='values'>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D44</td><td>smallint</td><td align='left'>11.44 Horas al día que dan servicio las instalaciones del último proveedor de servicios de salud visitado</td><td class='values'>99 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P11D4501</td><td>smallint</td><td align='left'>11.45.1 Profesión del último proveedor de servicios de salud visitado</td><td class='values'>1 = Médico<br>2 = Enfermero(a)<br>3 = Partero(a)<br>4 = Dentista<br>5 = Fisioterapista o quiropráctico<br>6 = Practicante de medicina tradicional<br>7 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D4502</td><td>varchar(60)</td><td align='left'>11.45.2 Profesión del último proveedor de servicios de salud visitado (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4601</td><td>smallint</td><td align='left'>11.46.1 Tiempo de traslado a la última consulta (horas)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4602</td><td>smallint</td><td align='left'>11.46.2 Tiempo de traslado a la última consulta (minutos)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D4701</td><td>smallint</td><td align='left'>11.47.1 Medio de transporte utilizado para llegar a la última consulta</td><td class='values'>1 = Automóvil particular o motocicleta<br>2 = Transporte público<br>3 = Ambulancia<br>4 = Bicicleta<br>5 = A pie<br>6 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D4702</td><td>varchar(60)</td><td align='left'>11.47.2 Medio de transporte utilizado para llegar a la última consulta (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D48</td><td>smallint</td><td align='left'>11.48 Calificación en la última consulta (tiempo de llegar al lugar)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D49</td><td>smallint</td><td align='left'>11.49 Calificación en la última consulta (tiempo de espera)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D50</td><td>smallint</td><td align='left'>11.50 Calificación en la última consulta (forma en que fue tratado)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D51</td><td>smallint</td><td align='left'>11.51 Calificación en la última consulta (forma en que fue respetada su privacidad)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D52</td><td>smallint</td><td align='left'>11.52 Calificación en la última consulta (claridad con que le explicaron las cosas)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D53</td><td>smallint</td><td align='left'>11.53 Calificación en la última consulta (tiempo suficiente para realizar preguntas)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D54</td><td>smallint</td><td align='left'>11.54 Calificación en la última consulta (obtener información sobre otros tratamientos)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D55</td><td>smallint</td><td align='left'>11.55 Calificación en la última consulta (oportunidad para tomar decisiones)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D56</td><td>smallint</td><td align='left'>11.56 Calificación en la última consulta (facilidad para hablar en privado)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D57</td><td>smallint</td><td align='left'>11.57 Calificación en la última consulta (confidencialidad)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D58</td><td>smallint</td><td align='left'>11.58 Calificación en la última consulta (libertad para seleccionar médico)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D59</td><td>smallint</td><td align='left'>11.59 Calificación en la última consulta (limpieza de cuartos e instalaciones)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D60</td><td>smallint</td><td align='left'>11.60 Calificación en la última consulta (amplitud de las instalaciones)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br>9 = No aplica<br></td></tr>
+	<tr class='tb_r'><td>P11D6101</td><td>smallint</td><td align='left'>11.61.1 Causa de mal trato en los últimos 12 meses (sexo)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6102</td><td>smallint</td><td align='left'>11.61.2 Causa de mal trato en los últimos 12 meses (edad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6103</td><td>smallint</td><td align='left'>11.61.3 Causa de mal trato en los últimos 12 meses (falta de dinero)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6104</td><td>smallint</td><td align='left'>11.61.4 Causa de mal trato en los últimos 12 meses (la clase social)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6105</td><td>smallint</td><td align='left'>11.61.5 Causa de mal trato en los últimos 12 meses (grupo étnico o color)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6106</td><td>smallint</td><td align='left'>11.61.6 Causa de mal trato en los últimos 12 meses (tipo de enfermedad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D6107</td><td>varchar(60)</td><td align='left'>11.61.7 Causa de mal trato en los últimos 12 meses (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D6108</td><td>smallint</td><td align='left'>11.61.8 Causa de mal trato en los últimos 12 meses (otro)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D62</td><td>varchar(60)</td><td align='left'>11.62 Nombre del último hospital o instalaciones donde fue atendido</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D6301</td><td>smallint</td><td align='left'>11.63.1 Institución a la que pertenece el hospital o instalación</td><td class='values'>1 = SSA<br>2 = SSA Seguro Popular<br>3 = IMSS<br>4 = IMSS-Oportunidades<br>5 = ISSSTE<br>6 = Iniciativa privada<br>7 = PEMEX<br>8 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D6302</td><td>varchar(60)</td><td align='left'>11.63.2 Institución a la que pertenece el hospital o instalación (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D64</td><td>smallint</td><td align='left'>11.64 Última vez de haber sido internado</td><td class='values'>1 = En las últimas 4 semanas<br>2 = En el último año<br></td></tr>
+	<tr class='tb_r'><td>P11D6501</td><td>smallint</td><td align='left'>11.65.1 Razón principal por la que fue internado</td><td class='values'>1 = Fiebre alta, diarrea severa, tos<br>2 = Parto<br>3 = Artritis<br>4 = Asma<br>5 = Mal del corazón<br>6 = Lesión<br>7 = Cirugía menor<br>8 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D6502</td><td>varchar(60)</td><td align='left'>11.65.2 Razón principal por la que fue internado (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D6601</td><td>smallint</td><td align='left'>11.66.1 Tiempo de traslado al hospital (horas)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D6602</td><td>smallint</td><td align='left'>11.66.2 Tiempo de traslado al hospital (minutos)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D6701</td><td>smallint</td><td align='left'>11.67.1 Medio de transporte que utilizaron para llegar al hospital</td><td class='values'>1 = Automóvil particular o motocicleta<br>2 = Transporte público<br>3 = Ambulancia<br>4 = Bicicleta<br>5 = A pie<br>6 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P11D6702</td><td>varchar(60)</td><td align='left'>11.67.2 Medio de transporte que utilizaron para llegar al hospital (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P11D68</td><td>smallint</td><td align='left'>11.68 Tiempo de espera para ser atendido desde que solicitó el servicio del hospital</td><td class='values'>1 = El mismo día<br>2 = Menos de una semana<br>3 = Menos de un mes<br>4 = Menos de tres meses<br>5 = 3 meses o más<br></td></tr>
+	<tr class='tb_r'><td>P11D69</td><td>smallint</td><td align='left'>11.69 Calificación en la última hospitalización (tiempo de traslado al hospital)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D70</td><td>smallint</td><td align='left'>11.70 Calificación en la última hospitalización (tiempo de espera)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D71</td><td>smallint</td><td align='left'>11.71 Calificación en la última hospitalización (forma en que fue tratado)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D72</td><td>smallint</td><td align='left'>11.72 Calificación en la última hospitalización (privacidad)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D73</td><td>smallint</td><td align='left'>11.73 Calificación en la última hospitalización (claridad con que le explicaron las cosas)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D74</td><td>smallint</td><td align='left'>11.74 Calificación en la última hospitalización (tiempo suficiente para realizar preguntas)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D75</td><td>smallint</td><td align='left'>11.75 Calificación en la última hospitalización (obtener información sobre otros tratamientos)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D76</td><td>smallint</td><td align='left'>11.76 Calificación en la última hospitalización (experiencia de obtener información sobre otros tratamientos)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D77</td><td>smallint</td><td align='left'>11.77 Calificación en la última hospitalización (facilidad para hablar en privado)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D78</td><td>smallint</td><td align='left'>11.78 Calificación en la última hospitalización (confidencialidad)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D79</td><td>smallint</td><td align='left'>11.79 Calificación en la última hospitalización (libertad para seleccionar médico)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D80</td><td>smallint</td><td align='left'>11.80 Calificación en la última hospitalización (limpieza de cuartos e instalaciones)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D81</td><td>smallint</td><td align='left'>11.81 Calificación en la última hospitalización (amplitud de las instalaciones)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D82</td><td>smallint</td><td align='left'>11.82 Calificación en la última hospitalización (facilidades para visitas)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D83</td><td>smallint</td><td align='left'>11.83 Calificación en la última hospitalización (experiencia de estar en contacto con el mundo)</td><td class='values'>1 = Muy bueno<br>2 = Bueno<br>3 = Regular<br>4 = Malo<br>5 = Muy malo<br></td></tr>
+	<tr class='tb_r'><td>P11D8401</td><td>smallint</td><td align='left'>11.84.1 Causa de mal trato en el hospital en los últimos 12 meses (sexo)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8402</td><td>smallint</td><td align='left'>11.84.2 Causa de mal trato en el hospital en los últimos 12 meses (edad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8403</td><td>smallint</td><td align='left'>11.84.3 Causa de mal trato en el hospital en los últimos 12 meses (falta de dinero)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8404</td><td>smallint</td><td align='left'>11.84.4 Causa de mal trato en el hospital en los últimos 12 meses (la clase social)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8405</td><td>smallint</td><td align='left'>11.84.5 Causa de mal trato en el hospital en los últimos 12 meses (el grupo étnico o color)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8406</td><td>smallint</td><td align='left'>11.84.6 Causa de mal trato en el hospital en los últimos 12 meses (el tipo de enfermedad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8407</td><td>smallint</td><td align='left'>11.84.7 Causa de mal trato en el hospital en los últimos 12 meses (la nacionalidad)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8408</td><td>smallint</td><td align='left'>11.84.8 Causa de mal trato en el hospital en los últimos 12 meses (otro)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P11D8409</td><td>varchar(60)</td><td align='left'>11.84.9 Causa de mal trato en el hospital en los últimos 12 meses (especifique)</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion12</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P12D01</td><td>smallint</td><td align='left'>12.1 Incapacidad para controlar su vida</td><td class='values'>1 = Nunca<br>2 = Casi nunca<br>3 = Algunas veces<br>4 = Frecuentemente<br>5 = Muy frecuentemente<br></td></tr>
+	<tr class='tb_r'><td>P12D02</td><td>smallint</td><td align='left'>12.2 Incapacidad para cumplir con tareas</td><td class='values'>1 = Nunca<br>2 = Casi nunca<br>3 = Algunas veces<br>4 = Frecuentemente<br>5 = Muy frecuentemente<br></td></tr>
+	<tr class='tb_r'><td>P12D03</td><td>smallint</td><td align='left'>12.3 Satisfacción con su salud</td><td class='values'>1 = Muy insatisfecho<br>2 = Insatisfecho<br>3 = Ni satisfecho ni insatisfecho<br>4 = Satisfecho<br>5 = Muy satisfecho<br></td></tr>
+	<tr class='tb_r'><td>P12D04</td><td>smallint</td><td align='left'>12.4 Confianza en gobierno federal</td><td class='values'>1 = Siempre<br>2 = La mayor parte del tiempo<br>3 = Parte del tiempo<br>4 = Casi nunca<br>5 = Nunca<br></td></tr>
+	<tr class='tb_r'><td>P12D05</td><td>smallint</td><td align='left'>12.5 Confianza en gobierno local</td><td class='values'>1 = Siempre<br>2 = La mayor parte del tiempo<br>3 = Parte del tiempo<br>4 = Casi nunca<br>5 = Nunca<br></td></tr>
+	<tr class='tb_r'><td>P12D06</td><td>smallint</td><td align='left'>12.6 Seguridad en casa</td><td class='values'>1 = Completamente seguro<br>2 = Muy seguro<br>3 = Moderadamente seguro<br>4 = Levemente seguro<br>5 = Del todo inseguro<br></td></tr>
+	<tr class='tb_r'><td>P12D07</td><td>smallint</td><td align='left'>12.7 Seguridad en la calle</td><td class='values'>1 = Completamente seguro<br>2 = Muy seguro<br>3 = Moderadamente seguro<br>4 = Levemente seguro<br>5 = Del todo inseguro<br></td></tr>
+	<tr class='tb_r'><td>P12D08</td><td>smallint</td><td align='left'>12.8 Víctima de delito en los últimos 12 meses</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P12D0901</td><td>smallint</td><td align='left'>12.9.1 Problema más importante en el país</td><td class='values'>1 = Bajos salarios - pobreza<br>2 = Transporte<br>3 = Violencia política<br>4 = Desempleo<br>5 = Educación<br>6 = Inflación<br>7 = Servicios de salud<br>8 = Vivienda<br>9 = Corrupción<br>10 = Tráfico de drogas<br>11 = Crimen<br>12 = Otro (especifique)<br></td></tr>
+	<tr class='tb_r'><td>P12D0902</td><td>varchar(60)</td><td align='left'>12.9.2 Problema más importante en el país (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P12D10</td><td>smallint</td><td align='left'>12.10 Responsable de resolver problemas de salud</td><td class='values'>1 = El Gobierno Federal<br>2 = El Gobierno Estatal<br>3 = El Gobierno Local<br>4 = La Secretaría de Salud<br>5 = Las instalaciones y los doctores<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D11</td><td>smallint</td><td align='left'>12.11 Responsable de la creación del Seguro Popular</td><td class='values'>1 = El Congreso<br>2 = El Presidente<br>3 = Los Gobernadores<br>4 = La Secretaría de Salud<br>5 = La Secretaría de Salud de los Estados<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D12</td><td>smallint</td><td align='left'>12.12 Responsable de pagar la mayor parte de servicios de salud</td><td class='values'>1 = Los empleados<br>2 = El Gobierno Federal<br>3 = El Gobierno Estatal<br>4 = El IMSS<br>5 = Usted y su familia<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D13</td><td>smallint</td><td align='left'>12.13 Reducir diferencias entre ricos y pobres</td><td class='values'>1 = De acuerdo<br>2 = En desacuerdo<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D14</td><td>smallint</td><td align='left'>12.14 Privatizar la industria eléctrica</td><td class='values'>1 = De acuerdo<br>2 = En desacuerdo<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D15</td><td>smallint</td><td align='left'>12.15 Gasto del Gobierno en servicios</td><td class='values'>1 = Sí<br>2 = No<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D16</td><td>smallint</td><td align='left'>12.16 Días que vio y escuchó las noticias por televisión en la última semana</td><td class='values'>1 = Un día<br>2 = Dos días<br>3 = Tres días<br>4 = Cuatro días<br>5 = Cinco días<br>6 = Seis días<br>7 = Siete días<br>8 = Ningún día<br></td></tr>
+	<tr class='tb_r'><td>P12D17</td><td>smallint</td><td align='left'>12.17 Días que escuchó las noticias por radio en la última semana</td><td class='values'>1 = Un día<br>2 = Dos días<br>3 = Tres días<br>4 = Cuatro días<br>5 = Cinco días<br>6 = Seis días<br>7 = Siete días<br>8 = Ningún día<br></td></tr>
+	<tr class='tb_r'><td>P12D18</td><td>smallint</td><td align='left'>12.18 Días que leyó las noticias por periódico en la última semana</td><td class='values'>1 = Un día<br>2 = Dos días<br>3 = Tres días<br>4 = Cuatro días<br>5 = Cinco días<br>6 = Seis días<br>7 = Siete días<br>8 = Ningún día<br></td></tr>
+	<tr class='tb_r'><td>P12D1901</td><td>smallint</td><td align='left'>12.19.1 Fuente de información más confiable</td><td class='values'>1 = Radio<br>2 = Periódico<br>3 = Televisión<br>4 = Amigos o familiares<br>5 = Otros (especifique)<br>6 = Nadie<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D1902</td><td>varchar(60)</td><td align='left'>12.19.2 Fuente de información más confiable (especifique)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P12D20</td><td>smallint</td><td align='left'>12.20 Posición ideológica</td><td class='values'>1 = Izquierda<br>2 = Centro-izquierda<br>3 = Centro<br>4 = Centro-derecha<br>5 = Derecha<br>6 = Ninguna<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D21</td><td>smallint</td><td align='left'>12.21 Comparación económica del país con hace 5 años</td><td class='values'>1 = Mejor<br>2 = Peor<br>3 = Igual<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D22</td><td>smallint</td><td align='left'>12.22 Comparación política del país con hace 5 años</td><td class='values'>1 = Mejor<br>2 = Peor<br>3 = Igual<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D23</td><td>smallint</td><td align='left'>12.23 Comparación social del país con hace 5 años</td><td class='values'>1 = Mejor<br>2 = Peor<br>3 = Igual<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+	<tr class='tb_r'><td>P12D24</td><td>smallint</td><td align='left'>12.24 Situación económica en los últimos años</td><td class='values'>1 = Mejor<br>2 = Peor<br>3 = Igual<br>8 = Se niega<br>9 = No sabe<br></td></tr>
+</table>
+<br><br>
+<table border='1' align='center' width='100%' cellspacing='0' cellpadding='3'>
+	<caption><b>tbl_seccion13</b></caption>
+	<tr><td class='tb_h' width='100'><b>columna</b></td><td class='tb_h' width='100'><b>tipo</b></td><td class='tb_h'><b>descripción</b></td><td class='tb_h' width='23%'><b>valores</b></td></tr>
+	<tr class='tb_r'><td><b>id_hogar</b></td><td><b>char(9)</b></td><td align='left'><b>Identificador del hogar</b></td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>id_pers</td><td>char(11)</td><td align='left'>Identificador de la persona</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D0201</td><td>smallint</td><td align='left'>13.2.1 Presión arterial primera medición (sistólica)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D0202</td><td>smallint</td><td align='left'>13.2.2 Presión arterial primera medición (diastólica)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D0203</td><td>varchar(5)</td><td align='left'>13.2.3 Presión arterial primera medición (hora)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D03</td><td>varchar(4)</td><td align='left'>13.3 Nivel de hemoglobina glicosilada</td><td class='values'>'99.9' = No se tomó muestra<br></td></tr>
+	<tr class='tb_r'><td>P13D0401</td><td>varchar(5)</td><td align='left'>13.4.1 Nivel de azúcar en la sangre</td><td class='values'>'999' = No se tomó muestra<br></td></tr>
+	<tr class='tb_r'><td>P13D0402</td><td>smallint</td><td align='left'>13.4.2 Nivel de azúcar en la sangre (si se tomó la muestra en ayunas)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P13D0501</td><td>varchar(5)</td><td align='left'>13.5.1 Nivel de colesterol</td><td class='values'>'999' = No se tomó muestra<br></td></tr>
+	<tr class='tb_r'><td>P13D0502</td><td>smallint</td><td align='left'>13.5.2 Nivel de colesterol (si se tomó la muestra en ayunas)</td><td class='values'>1 = Sí<br>2 = No<br></td></tr>
+	<tr class='tb_r'><td>P13D0601</td><td>smallint</td><td align='left'>13.6.1 Presión arterial segunda medición (sistólica)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D0602</td><td>smallint</td><td align='left'>13.6.2 Presión arterial segunda medición (diastólica)</td><td class='values'>&nbsp;</td></tr>
+	<tr class='tb_r'><td>P13D0603</td><td>varchar(5)</td><td align='left'>13.6.3 Presión arterial segunda medición (hora)</td><td class='values'>&nbsp;</td></tr>
+</table>
+<br><br><br>
+<table border='1' align='center' width='100%'>
+	<caption><b>LLAVES FORÁNEAS</b></caption>
+	<tr><td class='tb_h' width='50%'><b>tabla</b></td><td class='tb_h'><b>referencia</b></td></tr>
+	<tr class='tb_r'><td>tbl_personas.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion1.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion2.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion3.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion4.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion5.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion5.sexo</td><td>tbl_personas.sexo</td></tr>
+	<tr class='tb_r'><td>tbl_seccion5.edad</td><td>tbl_personas.edad</td></tr>
+	<tr class='tb_r'><td>tbl_seccion6.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion7.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion8.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion9.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion10.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion11_vis.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion11_hos.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion11_gen.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion12.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+	<tr class='tb_r'><td>tbl_seccion13.id_hogar</td><td>tbl_hogares.id_hogar</td></tr>
+</table>
+<h3>Total de tablas: 16<br>Total de columnas: 679</h3>
+</body>
+</html>
