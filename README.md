@@ -13,6 +13,13 @@ Este repositorio reúne las bases de datos y el código, todo en Stata, de tres 
 
 ## Datos
 
+**Primero descomprime las bases.** Por su tamaño, las tablas de `datos/` están comprimidas en `datos_comprimidos/` (tres archivos .zip). Desde la carpeta raíz del repositorio corre una vez:
+```stata
+do "datos_comprimidos/00_descomprimir_datos.do"
+```
+o descomprime los tres .zip a mano dentro de una carpeta `datos/`.
+
+
 **`datos/`** (compartida por los dos primeros trabajos)
 
 - `concentradohogar_AAAA.csv`, `poblacion_AAAA.csv`, `extra_AAAA.csv`: tablas de la ENIGH (INEGI) armonizadas para 2008–2024, con las variables que usan los do-files.
