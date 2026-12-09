@@ -1,0 +1,1720 @@
+-------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\cynth\OneDrive\Escritorio\Tercer semestre\2. Temas 
+> selectos de microeconometria\Trabajo final\Replica_Cerecero_2026\datos\
+> resultados_gc/gasto_catastrofico_stata.log
+  log type:  text
+ opened on:   8 Dec 2026, 20:51:49
+
+. 
+. * Renombra la primera variable a folioviv (algunos CSV traen BOM)
+. capture program drop fix_folio
+
+. program define fix_folio
+  1.     qui ds
+  2.     local v1 : word 1 of `r(varlist)'
+  3.     if "`v1'" != "folioviv" rename `v1' folioviv
+  4. end
+
+. 
+. *----------------------------------------------------------------------
+. * 1. Lectura y unión por año
+. *----------------------------------------------------------------------
+. foreach y in 2016 2018 2020 2022 2024 {
+  2.     di as txt _n "== Procesando ENIGH `y' =="
+  3. 
+.     * --- Personas: afiliación del jefe, menores de 5, seguridad social
+>  de otros
+.     import delimited using "poblacion_`y'.csv", clear varnames(1) ///
+>         stringcols(1 2 3 4) encoding("utf-8")
+  4.     fix_folio
+  5.     foreach v of varlist inst_* edad {
+  6.         capture destring `v', replace force
+  7.     }
+  8.     forvalues k = 1/9 {
+  9.         capture confirm variable inst_`k'
+ 10.         if _rc gen byte i`k' = 0
+ 11.         else   gen byte i`k' = !missing(inst_`k')
+ 12.     }
+ 13.     gen byte pub  = 0
+ 14.     gen byte priv = 0
+ 15.     capture destring segpop, replace force
+ 16.     capture replace pub = 1 if segpop == 1
+ 17.     capture destring pop_insabi, replace force
+ 18.     capture replace pub = 1 if pop_insabi == 1
+ 19.     if `y' == 2024 {
+ 20.         replace pub  = 1 if i5 | i6       // IMSS-Bienestar, centro 
+> de salud público
+ 21.         replace priv = 1 if i7 | i8       // seguro privado, otra
+ 22.     }
+ 23.     else {
+ 24.         replace pub  = 1 if i5            // IMSS-Prospera / IMSS-Bi
+> enestar
+ 25.         replace priv = 1 if i6            // otro
+ 26.     }
+ 27.     gen byte ss = i1 | i2 | i3 | i4
+ 28.     gen byte afil_jefe = cond(i1, 1, cond(i2 | i3, 2, cond(i4, 3, //
+> /
+>                          cond(pub, 4, cond(priv, 5, 6)))))
+ 29.     gen byte jefe = substr(parentesco, 1, 1) == "1"
+ 30.     gen byte m5 = edad < 5 if !missing(edad)
+ 31.     gen byte ss_o = ss if !jefe
+ 32.     bysort folioviv foliohog: egen byte menor5  = max(m5)
+ 33.     bysort folioviv foliohog: egen byte ss_otro = max(ss_o)
+ 34.     replace ss_otro = 0 if missing(ss_otro)
+ 35.     replace menor5  = 0 if missing(menor5)
+ 36.     keep if jefe
+ 37.     bysort folioviv foliohog (numren): keep if _n == 1
+ 38.     keep folioviv foliohog numren afil_jefe menor5 ss_otro
+ 39.     tempfile pob
+ 40.     save `pob'
+ 41. 
+.     * --- Trabajo principal del jefe
+.     import delimited using "trabajos_`y'.csv", clear varnames(1) ///
+>         stringcols(_all) encoding("utf-8")
+ 42.     fix_folio
+ 43.     keep if strtrim(id_trabajo) == "1"
+ 44.     gen byte empleo = .
+ 45.     replace empleo = 1 if strtrim(subor) == "1"
+ 46.     replace empleo = 2 if strtrim(subor) == "2" & strtrim(personal) 
+> != "1"
+ 47.     replace empleo = 3 if strtrim(subor) == "2" & strtrim(personal) 
+> == "1"
+ 48.     keep folioviv foliohog numren empleo
+ 49.     duplicates drop folioviv foliohog numren, force
+ 50.     tempfile tra
+ 51.     save `tra'
+ 52. 
+.     use `pob', clear
+ 53.     merge 1:1 folioviv foliohog numren using `tra', keep(master matc
+> h) nogen
+ 54.     replace empleo = 4 if missing(empleo)          // no trabaja
+ 55.     save `pob', replace
+ 56. 
+.     * --- Hogares
+.     import delimited using "concentradohogar_`y'.csv", clear varnames(1
+> ) ///
+>         stringcols(1 2 3 6 7) encoding("utf-8")
+ 57.     fix_folio
+ 58.     keep folioviv foliohog ubica_geo tam_loc est_dis upm factor sexo
+> _jefe ///
+>          edad_jefe educa_jefe tot_integ p65mas ing_cor gasto_mon alimen
+> tos ///
+>          tabaco salud
+ 59.     merge 1:1 folioviv foliohog using `pob', keep(master match)
+ 60.     tab _merge
+ 61.     drop _merge
+ 62.     gen int anio = `y'
+ 63.     tempfile h`y'
+ 64.     save `h`y''
+ 65. }
+
+== Procesando ENIGH 2016 ==
+(18 vars, 257,805 obs)
+(317 real changes made)
+(2,036 real changes made)
+(70,311 missing values generated)
+(7,721 missing values generated)
+(7,721 real changes made)
+(0 real changes made)
+(187,494 observations deleted)
+(0 observations deleted)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000001.tmp saved as .dta
+    format
+(7 vars, 132,095 obs)
+(11,850 observations deleted)
+(120,245 missing values generated)
+(92,390 real changes made)
+(17,382 real changes made)
+(10,473 real changes made)
+
+Duplicates in terms of folioviv foliohog numren
+
+(0 observations are duplicates)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000002.tmp saved as .dta
+    format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        14,272
+        from master                    14,272  
+        from using                          0  
+
+    Matched                            56,039  
+    -----------------------------------------
+(14,272 real changes made)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000001.tmp saved as .dta
+    format
+(26 vars, 70,311 obs)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,311  (_merge==3)
+    -----------------------------------------
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     70,311      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     70,311      100.00
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000003.tmp saved as .dta
+    format
+
+== Procesando ENIGH 2018 ==
+(18 vars, 269,206 obs)
+(144 real changes made)
+(1,554 real changes made)
+(74,647 missing values generated)
+(8,687 missing values generated)
+(8,687 real changes made)
+(0 real changes made)
+(194,559 observations deleted)
+(0 observations deleted)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000004.tmp saved as .dta
+    format
+(7 vars, 139,933 obs)
+(12,295 observations deleted)
+(127,638 missing values generated)
+(98,088 real changes made)
+(18,503 real changes made)
+(11,047 real changes made)
+
+Duplicates in terms of folioviv foliohog numren
+
+(0 observations are duplicates)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000005.tmp saved as .dta
+    format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        15,683
+        from master                    15,683  
+        from using                          0  
+
+    Matched                            58,964  
+    -----------------------------------------
+(15,683 real changes made)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000004.tmp saved as .dta
+    format
+(26 vars, 74,647 obs)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            74,647  (_merge==3)
+    -----------------------------------------
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     74,647      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     74,647      100.00
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000006.tmp saved as .dta
+    format
+
+== Procesando ENIGH 2020 ==
+(18 vars, 315,743 obs)
+(170 real changes made)
+(1,840 real changes made)
+(89,006 missing values generated)
+(10,786 missing values generated)
+(10,786 real changes made)
+(0 real changes made)
+(226,737 observations deleted)
+(0 observations deleted)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000007.tmp saved as .dta
+    format
+(7 vars, 164,876 obs)
+(15,489 observations deleted)
+(149,387 missing values generated)
+(112,283 real changes made)
+(21,904 real changes made)
+(15,200 real changes made)
+
+Duplicates in terms of folioviv foliohog numren
+
+(0 observations are duplicates)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000008.tmp saved as .dta
+    format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        22,082
+        from master                    22,082  
+        from using                          0  
+
+    Matched                            66,924  
+    -----------------------------------------
+(22,082 real changes made)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000007.tmp saved as .dta
+    format
+(26 vars, 89,006 obs)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            89,006  (_merge==3)
+    -----------------------------------------
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     89,006      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     89,006      100.00
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_000009.tmp saved as .dta
+    format
+
+== Procesando ENIGH 2022 ==
+(19 vars, 309,684 obs)
+(621 real changes made)
+(1,986 real changes made)
+(90,102 missing values generated)
+(11,855 missing values generated)
+(11,855 real changes made)
+(0 real changes made)
+(219,582 observations deleted)
+(0 observations deleted)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000a.tmp saved as .dta
+    format
+(7 vars, 165,006 obs)
+(14,324 observations deleted)
+(150,682 missing values generated)
+(115,281 real changes made)
+(21,490 real changes made)
+(13,911 real changes made)
+
+Duplicates in terms of folioviv foliohog numren
+
+(0 observations are duplicates)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000b.tmp saved as .dta
+    format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        21,563
+        from master                    21,563  
+        from using                          0  
+
+    Matched                            68,539  
+    -----------------------------------------
+(21,563 real changes made)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000a.tmp saved as .dta
+    format
+(26 vars, 90,102 obs)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            90,102  (_merge==3)
+    -----------------------------------------
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     90,102      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     90,102      100.00
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000c.tmp saved as .dta
+    format
+
+== Procesando ENIGH 2024 ==
+(21 vars, 308,598 obs)
+(55,567 real changes made)
+(3,646 real changes made)
+(91,414 missing values generated)
+(12,507 missing values generated)
+(12,507 real changes made)
+(0 real changes made)
+(217,184 observations deleted)
+(0 observations deleted)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000d.tmp saved as .dta
+    format
+(7 vars, 164,325 obs)
+(13,943 observations deleted)
+(150,382 missing values generated)
+(115,826 real changes made)
+(21,105 real changes made)
+(13,451 real changes made)
+
+Duplicates in terms of folioviv foliohog numren
+
+(0 observations are duplicates)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000e.tmp saved as .dta
+    format
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                        22,659
+        from master                    22,659  
+        from using                          0  
+
+    Matched                            68,755  
+    -----------------------------------------
+(22,659 real changes made)
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000d.tmp saved as .dta
+    format
+(23 vars, 91,414 obs)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            91,414  (_merge==3)
+    -----------------------------------------
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     91,414      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     91,414      100.00
+file C:\Users\cynth\AppData\Local\Temp\ST_5a8c_00000f.tmp saved as .dta
+    format
+
+. 
+. use `h2016', clear
+
+. foreach y in 2018 2020 2022 2024 {
+  2.     append using `h`y''
+  3. }
+
+. 
+. * Hogares sin gasto monetario: no tienen capacidad de pago definida (Xu
+> , 2005)
+. count if gasto_mon <= 0 | missing(gasto_mon)
+  342
+
+. drop if gasto_mon <= 0 | missing(gasto_mon)
+(342 observations deleted)
+
+. 
+. *----------------------------------------------------------------------
+. * 2. Capacidad de pago y gasto catastrófico (Xu, 2005)
+. *----------------------------------------------------------------------
+. gen double food   = alimentos - tabaco
+
+. gen double eqsize = tot_integ^0.56
+
+. gen double foodsh = food / gasto_mon if gasto_mon > 0
+
+. gen double eqfood = food / eqsize
+
+. gen double subs   = .
+(415,138 missing values generated)
+
+. foreach y in 2016 2018 2020 2022 2024 {
+  2.     _pctile foodsh [pw=factor] if anio == `y', p(45 55)
+  3.     local p45 = r(r1)
+  4.     local p55 = r(r2)
+  5.     qui sum eqfood [aw=factor] if anio == `y' & inrange(foodsh, `p45
+> ', `p55')
+  6.     replace subs = r(mean) * eqsize if anio == `y'
+  7. }
+(70,253 real changes made)
+(74,582 real changes made)
+(88,902 real changes made)
+(90,033 real changes made)
+(91,368 real changes made)
+
+. gen double ctp = cond(subs <= food, gasto_mon - subs, gasto_mon - food)
+
+. foreach u in 10 25 30 40 {
+  2.     gen byte gc`u' = (salud / ctp >= `u'/100) if ctp > 0
+  3.     replace gc`u' = 0 if ctp <= 0 & salud == 0
+  4.     replace gc`u' = 1 if ctp <= 0 & salud > 0
+  5. }
+(152 missing values generated)
+(152 real changes made)
+(0 real changes made)
+(152 missing values generated)
+(152 real changes made)
+(0 real changes made)
+(152 missing values generated)
+(152 real changes made)
+(0 real changes made)
+(152 missing values generated)
+(152 real changes made)
+(0 real changes made)
+
+. gen byte gc        = gc30
+
+. gen byte empob     = gasto_mon >= subs & (gasto_mon - salud) < subs
+
+. gen byte gasto_pos = salud > 0
+
+. 
+. *----------------------------------------------------------------------
+. * 3. Variables explicativas
+. *----------------------------------------------------------------------
+. gen double ingpc = ing_cor / tot_integ
+
+. gen byte quintil = .
+(415,138 missing values generated)
+
+. foreach y in 2016 2018 2020 2022 2024 {
+  2.     xtile qtmp = ingpc [pw=factor] if anio == `y', nq(5)
+  3.     replace quintil = qtmp if anio == `y'
+  4.     drop qtmp
+  5. }
+(70,253 real changes made)
+(74,582 real changes made)
+(88,902 real changes made)
+(90,033 real changes made)
+(91,368 real changes made)
+
+. gen byte adulto_mayor = p65mas > 0
+
+. gen byte mujer_jefa   = sexo_jefe == 2
+
+. gen byte rural        = tam_loc == 4
+
+. gen byte entidad      = real(substr(ubica_geo, 1, 2))
+
+. recode educa_jefe (1/3 = 1) (4/6 = 2) (7/8 = 3) (9/11 = 4), gen(escol)
+(387,309 differences between educa_jefe and escol)
+
+. gen byte region = .
+(415,138 missing values generated)
+
+. replace region = 1 if inlist(entidad, 2, 3, 5, 8, 19, 26, 28)
+(111,021 real changes made)
+
+. replace region = 2 if inlist(entidad, 1, 6, 10, 11, 14, 16, 18) | inlis
+> t(entidad, 22, 24, 25, 32)
+(143,240 real changes made)
+
+. replace region = 3 if inlist(entidad, 9, 13, 15, 17, 21, 29)
+(70,659 real changes made)
+
+. replace region = 4 if inlist(entidad, 4, 7, 12, 20, 23, 27, 30, 31)
+(90,218 real changes made)
+
+. 
+. label define afil 1 "IMSS" 2 "ISSSTE" 3 "Pemex/Defensa/Marina" ///
+>     4 "Pública sin seg. social" 5 "Privada u otra" 6 "Sin afiliación"
+
+. label values afil_jefe afil
+
+. label define emp 1 "Subordinado" 2 "Cuenta propia" 3 "Empleador" 4 "No 
+> trabaja"
+
+. label values empleo emp
+
+. label define esc 1 "Básica incompleta" 2 "Básica completa" 3 "Media sup
+> erior" 4 "Superior"
+
+. label values escol esc
+
+. label define reg 1 "Norte" 2 "Centro-occidente" 3 "Centro" 4 "Sur-sures
+> te"
+
+. label values region reg
+
+. 
+. * Diseño muestral (UPM y estratos únicos por año)
+. egen long upm_id = group(anio upm)
+
+. egen long est_id = group(anio est_dis)
+
+. svyset upm_id [pw=factor], strata(est_id) singleunit(centered)
+
+Sampling weights: factor
+             VCE: linearized
+     Single unit: centered
+        Strata 1: est_id
+ Sampling unit 1: upm_id
+           FPC 1: <zero>
+
+. 
+. di as txt _n "Hogares en la base: " _N
+
+Hogares en la base: 415138
+
+. misstable summarize gc afil_jefe empleo quintil escol entidad
+(variables nonmissing or string)
+
+. save "resultados_gc/base_gc_stata_2016_2024.dta", replace
+file resultados_gc/base_gc_stata_2016_2024.dta saved
+
+. 
+. *----------------------------------------------------------------------
+. * 4. Descriptivos
+. *----------------------------------------------------------------------
+. preserve
+
+. collapse (mean) gc gc10 gc25 gc40 empob gasto_pos [pw=factor], by(anio)
+
+. foreach v in gc gc10 gc25 gc40 empob gasto_pos {
+  2.     replace `v' = 100 * `v'
+  3. }
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+(5 real changes made)
+
+. list, clean noobs
+
+    anio        gc      gc10      gc25      gc40     empob   gasto_~s  
+    2016   2.06675   9.44645   2.83483   1.22652   .837789    54.9771  
+    2018   2.15912    9.2254   2.84359   1.29772   .761264    53.7973  
+    2020   3.89475    15.356   5.16783   2.29036   1.34447    67.9868  
+    2022   2.95677   12.3685   3.93223   1.72689   1.16557    64.6643  
+    2024   3.20009   13.0936   4.30077   1.86638   1.17456    64.0721  
+
+. export delimited using "resultados_gc/desc_nacional.csv", replace
+file resultados_gc/desc_nacional.csv saved
+
+. restore
+
+. 
+. preserve
+
+. collapse (mean) gc [pw=factor], by(anio empleo)
+
+. replace gc = 100 * gc
+(20 real changes made)
+
+. reshape wide gc, i(empleo) j(anio)
+(j = 2016 2018 2020 2022 2024)
+
+Data                               Long   ->   Wide
+-------------------------------------------------------------------------
+> ----
+Number of observations               20   ->   4           
+Number of variables                   3   ->   6           
+j variable (5 values)              anio   ->   (dropped)
+xij variables:
+                                     gc   ->   gc2016 gc2018 ... gc2024
+-------------------------------------------------------------------------
+> ----
+
+. list, clean noobs
+
+           empleo    gc2016    gc2018    gc2020    gc2022    gc2024  
+      Subordinado   1.18801   1.24203    2.3628   1.70289   1.70944  
+    Cuenta propia   2.37353   2.61968    4.4909   3.64487   4.28193  
+        Empleador   3.68289   3.19521   5.16188   3.87937   4.56915  
+       No trabaja   3.54418   3.90357     6.259   5.05766   5.41931  
+
+. export delimited using "resultados_gc/desc_por_empleo.csv", replace
+file resultados_gc/desc_por_empleo.csv saved
+
+. restore
+
+. 
+. preserve
+
+. collapse (mean) gc [pw=factor], by(anio afil_jefe)
+
+. replace gc = 100 * gc
+(30 real changes made)
+
+. reshape wide gc, i(afil_jefe) j(anio)
+(j = 2016 2018 2020 2022 2024)
+
+Data                               Long   ->   Wide
+-------------------------------------------------------------------------
+> ----
+Number of observations               30   ->   6           
+Number of variables                   3   ->   6           
+j variable (5 values)              anio   ->   (dropped)
+xij variables:
+                                     gc   ->   gc2016 gc2018 ... gc2024
+-------------------------------------------------------------------------
+> ----
+
+. list, clean noobs
+
+                  afil_jefe    gc2016    gc2018    gc2020    gc2022    gc
+> 2024  
+                       IMSS   1.36354   1.48929   2.97961   2.01889   2.3
+> 4777  
+                     ISSSTE   1.66052   2.10165   3.92296   3.06048    3.
+> 0445  
+       Pemex/Defensa/Marina   1.72908     1.593   4.38792   1.58585   1.6
+> 7872  
+    Pública sin seg. social   2.71427   3.13244   5.05405   3.57089    4.
+> 5517  
+             Privada u otra    1.3197   2.68126   3.90479   5.68723   2.1
+> 1661  
+             Sin afiliación   2.60423   1.79601   4.28301   3.77441   3.9
+> 6657  
+
+. export delimited using "resultados_gc/desc_por_afiliacion.csv", replace
+file resultados_gc/desc_por_afiliacion.csv saved
+
+. restore
+
+. 
+. *----------------------------------------------------------------------
+. * 5. Probit principal (diseño muestral)
+. *----------------------------------------------------------------------
+. global X "i.afil_jefe i.empleo i.quintil i.adulto_mayor i.menor5 tot_in
+> teg i.mujer_jefa edad_jefe ib4.escol i.rural i.anio"
+
+. global DX "afil_jefe empleo quintil adulto_mayor menor5 tot_integ mujer
+> _jefa edad_jefe escol rural anio"
+
+. 
+. timer on 1
+
+. svy: probit gc $X i.entidad
+(running probit on estimation sample)
+
+Survey: Probit regression
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+                                                 Design df       =      4
+> 4,286
+                                                 F(56, 44231)    =       
+> 84.28
+                                                 Prob > F        =      0
+> .0000
+
+-------------------------------------------------------------------------
+> -----
+             |             Linearized
+          gc | Coefficient  std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0462751   .0238523     1.94   0.052    -.0004757     .0
+> 93026
+Pemex/Def~a  |  -.1678416   .0688857    -2.44   0.015    -.3028588   -.03
+> 28244
+Pública s..  |   .1884559   .0175752    10.72   0.000     .1540081    .22
+> 29037
+Privada u..  |    .179204     .07746     2.31   0.021     .0273811    .33
+> 10269
+Sin afili..  |   .1955549   .0161653    12.10   0.000     .1638707    .22
+> 72392
+             |
+      empleo |
+Cuenta pr..  |   .0783936   .0187408     4.18   0.000     .0416613    .11
+> 51258
+  Empleador  |   .1466778   .0194961     7.52   0.000     .1084651    .18
+> 48905
+ No trabaja  |   .1809267   .0173358    10.44   0.000     .1469483    .21
+> 49052
+             |
+     quintil |
+          2  |   .0758186   .0177578     4.27   0.000     .0410131    .11
+> 06242
+          3  |   .0959273   .0193228     4.96   0.000     .0580543    .13
+> 38004
+          4  |   .1263616   .0206534     6.12   0.000     .0858805    .16
+> 68427
+          5  |   .2126992   .0235052     9.05   0.000     .1666286    .25
+> 87698
+             |
+1.adulto_m~r |   .1653406   .0190639     8.67   0.000     .1279751    .20
+> 27061
+    1.menor5 |   .1916908   .0174572    10.98   0.000     .1574745    .22
+> 59072
+   tot_integ |  -.0425546   .0040807   -10.43   0.000    -.0505528   -.03
+> 45564
+1.mujer_jefa |  -.0317618   .0129433    -2.45   0.014    -.0571308   -.00
+> 63928
+   edad_jefe |   .0095196   .0006168    15.43   0.000     .0083107    .01
+> 07285
+             |
+       escol |
+Básica in..  |   .1413971    .024607     5.75   0.000      .093167    .18
+> 96272
+Básica co..  |   .0802358   .0215021     3.73   0.000     .0380912    .12
+> 23803
+Media sup..  |   .0294817   .0248943     1.18   0.236    -.0193115    .07
+> 82749
+             |
+     1.rural |   .1552883   .0129771    11.97   0.000     .1298529    .18
+> 07237
+             |
+        anio |
+       2018  |   .0118898   .0222965     0.53   0.594    -.0318118    .05
+> 55914
+       2020  |   .2718517   .0203631    13.35   0.000     .2319397    .31
+> 17637
+       2022  |    .133997   .0216258     6.20   0.000     .0916101    .17
+> 63839
+       2024  |   .1766315   .0214641     8.23   0.000     .1345615    .21
+> 87015
+             |
+     entidad |
+          2  |  -.4373881   .0461153    -9.48   0.000    -.5277748   -.34
+> 70013
+          3  |  -.3496984    .042367    -8.25   0.000    -.4327384   -.26
+> 66584
+          4  |  -.0606625   .0379709    -1.60   0.110    -.1350863    .01
+> 37612
+          5  |  -.2238675   .0360317    -6.21   0.000    -.2944902   -.15
+> 32448
+          6  |  -.1692025   .0393898    -4.30   0.000    -.2464073   -.09
+> 19978
+          7  |   .0260999   .0379774     0.69   0.492    -.0483365    .10
+> 05363
+          8  |   -.305258   .0373869    -8.16   0.000     -.378537    -.2
+> 31979
+          9  |  -.1692901   .0411482    -4.11   0.000    -.2499413    -.0
+> 88639
+         10  |  -.1545729   .0359964    -4.29   0.000    -.2251265   -.08
+> 40192
+         11  |  -.0550303   .0369061    -1.49   0.136    -.1273669    .01
+> 73062
+         12  |   .0189941   .0362026     0.52   0.600    -.0519636    .08
+> 99518
+         13  |   .0821638    .035095     2.34   0.019     .0133771    .15
+> 09505
+         14  |  -.0010946   .0356534    -0.03   0.976    -.0709758    .06
+> 87866
+         15  |  -.1928659   .0385779    -5.00   0.000    -.2684792   -.11
+> 72526
+         16  |   .1569515   .0343995     4.56   0.000     .0895278    .22
+> 43751
+         17  |  -.0804689   .0374885    -2.15   0.032     -.153947   -.00
+> 69909
+         18  |  -.1348364   .0382243    -3.53   0.000    -.2097566   -.05
+> 99161
+         19  |  -.2541724    .041409    -6.14   0.000    -.3353348     -.
+> 17301
+         20  |   .1352783   .0345625     3.91   0.000     .0675351    .20
+> 30214
+         21  |   .0279913   .0364314     0.77   0.442    -.0434148    .09
+> 93974
+         22  |  -.1060693   .0362392    -2.93   0.003    -.1770987   -.03
+> 50398
+         23  |  -.2322191   .0427564    -5.43   0.000    -.3160225   -.14
+> 84158
+         24  |  -.0099814   .0363854    -0.27   0.784    -.0812975    .06
+> 13347
+         25  |  -.1325936   .0346471    -3.83   0.000    -.2005026   -.06
+> 46847
+         26  |  -.2642807   .0417545    -6.33   0.000    -.3461204   -.18
+> 24411
+         27  |  -.0448175    .038666    -1.16   0.246    -.1206036    .03
+> 09685
+         28  |  -.1338698   .0401542    -3.33   0.001    -.2125727   -.05
+> 51669
+         29  |  -.0517416   .0387264    -1.34   0.182     -.127646    .02
+> 41628
+         30  |   .0597887   .0351274     1.70   0.089    -.0090616    .12
+> 86391
+         31  |   .0075451    .036093     0.21   0.834    -.0631978    .07
+> 82879
+         32  |  -.0013523   .0340248    -0.04   0.968    -.0680415    .06
+> 53368
+             |
+       _cons |  -2.833068   .0495248   -57.20   0.000    -2.930138   -2.7
+> 35999
+-------------------------------------------------------------------------
+> -----
+
+. estimates store probit_gc
+
+. margins, dydx($DX) saving("resultados_gc/ame_probit", replace)
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(gc), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo 2.quintil 3.quintil 4.quintil
+            5.quintil 1.adulto_mayor 1.menor5 tot_integ 1.mujer_jefa
+            edad_jefe 1.escol 2.escol 3.escol 1.rural 2018.anio
+            2020.anio 2022.anio 2024.anio
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0024355   .0012901     1.89   0.059    -.0000932    .00
+> 49642
+Pemex/Def~a  |  -.0072309   .0025333    -2.85   0.004    -.0121963   -.00
+> 22656
+Pública s..  |   .0113271   .0010939    10.36   0.000     .0091831    .01
+> 34711
+Privada u..  |   .0106787   .0053693     1.99   0.047     .0001548    .02
+> 12026
+Sin afili..  |   .0118316   .0009969    11.87   0.000     .0098777    .01
+> 37855
+             |
+      empleo |
+Cuenta pr..  |   .0044216   .0010878     4.06   0.000     .0022895    .00
+> 65537
+  Empleador  |   .0088183   .0012602     7.00   0.000     .0063483    .01
+> 12884
+ No trabaja  |   .0112302   .0011118    10.10   0.000      .009051    .01
+> 34093
+             |
+     quintil |
+          2  |   .0041696   .0009756     4.27   0.000     .0022574    .00
+> 60818
+          3  |   .0053742   .0010827     4.96   0.000      .003252    .00
+> 74963
+          4  |   .0072804   .0011922     6.11   0.000     .0049437    .00
+> 96172
+          5  |   .0132653   .0015164     8.75   0.000     .0102932    .01
+> 62374
+             |
+1.adulto_m~r |   .0105806   .0012779     8.28   0.000      .008076    .01
+> 30853
+    1.menor5 |   .0131329   .0013344     9.84   0.000     .0105175    .01
+> 57483
+   tot_integ |  -.0026046   .0002512   -10.37   0.000     -.003097   -.00
+> 21123
+1.mujer_jefa |  -.0019264   .0007776    -2.48   0.013    -.0034505   -.00
+> 04024
+   edad_jefe |   .0005827   .0000384    15.18   0.000     .0005074    .00
+> 06579
+             |
+       escol |
+Básica in..  |   .0085468   .0014365     5.95   0.000     .0057313    .01
+> 13623
+Básica co..  |   .0045832   .0011789     3.89   0.000     .0022726    .00
+> 68937
+Media sup..  |   .0016066    .001355     1.19   0.236    -.0010493    .00
+> 42625
+             |
+     1.rural |    .010146   .0008906    11.39   0.000     .0084005    .01
+> 18915
+             |
+        anio |
+       2018  |   .0005792   .0010845     0.53   0.593    -.0015466    .00
+> 27049
+       2020  |    .016923   .0012049    14.05   0.000     .0145615    .01
+> 92845
+       2022  |   .0073271   .0011587     6.32   0.000     .0050561    .00
+> 95981
+       2024  |    .010055   .0011901     8.45   0.000     .0077224    .01
+> 23876
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+. timer off 1
+
+. timer list 1
+   1:    196.38 /        1 =     196.3760
+
+. 
+. *----------------------------------------------------------------------
+. * 5b. Interacción año × afiliación: brecha frente al IMSS en cada año
+. *----------------------------------------------------------------------
+. svy: probit gc i.afil_jefe##i.anio i.empleo i.quintil i.adulto_mayor i.
+> menor5 ///
+>     tot_integ i.mujer_jefa edad_jefe ib4.escol i.rural i.entidad
+(running probit on estimation sample)
+
+Survey: Probit regression
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+                                                 Design df       =      4
+> 4,286
+                                                 F(76, 44211)    =       
+> 63.04
+                                                 Prob > F        =      0
+> .0000
+
+-------------------------------------------------------------------------
+> -----
+             |             Linearized
+          gc | Coefficient  std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |  -.0078552    .065538    -0.12   0.905    -.1363107    .12
+> 06003
+Pemex/Def~a  |  -.0462458   .2217707    -0.21   0.835    -.4809203    .38
+> 84287
+Pública s..  |   .2068975   .0392945     5.27   0.000     .1298796    .28
+> 39154
+Privada u..  |   .0356582   .2617021     0.14   0.892    -.4772824    .54
+> 85988
+Sin afili..  |   .2789101   .0487258     5.72   0.000     .1834068    .37
+> 44135
+             |
+        anio |
+       2018  |   .0323004   .0408064     0.79   0.429    -.0476808    .11
+> 22816
+       2020  |   .3075341   .0357763     8.60   0.000     .2374119    .37
+> 76563
+       2022  |   .1397935   .0373893     3.74   0.000     .0665097    .21
+> 30772
+       2024  |   .1999499   .0369556     5.41   0.000     .1275163    .27
+> 23834
+             |
+   afil_jefe#|
+        anio |
+ISSSTE#2018  |   .0658504   .0915913     0.72   0.472    -.1136702     .2
+> 45371
+ISSSTE#2020  |   .0449571   .0783702     0.57   0.566    -.1086498     .1
+> 98564
+ISSSTE#2022  |    .105298   .0797644     1.32   0.187    -.0510415    .26
+> 16376
+ISSSTE#2024  |   .0384811   .0809308     0.48   0.634    -.1201446    .19
+> 71069
+Pemex/Def~a #|
+       2018  |  -.0905528   .2921221    -0.31   0.757    -.6631172    .48
+> 20115
+Pemex/Def~a #|
+       2020  |   .0348741   .2449705     0.14   0.887    -.4452724    .51
+> 50206
+Pemex/Def~a #|
+       2022  |  -.2745909   .2739353    -1.00   0.316    -.8115088    .26
+> 23271
+Pemex/Def~a #|
+       2024  |  -.2905184   .2542013    -1.14   0.253    -.7887574    .20
+> 77206
+Pública s.. #|
+       2018  |   .0167724   .0514014     0.33   0.744    -.0839753      .
+> 11752
+Pública s.. #|
+       2020  |  -.0489439   .0478377    -1.02   0.306    -.1427065    .04
+> 48188
+Pública s.. #|
+       2022  |  -.0552083   .0531175    -1.04   0.299    -.1593195    .04
+> 89029
+Pública s.. #|
+       2024  |  -.0196221   .0520987    -0.38   0.706    -.1217366    .08
+> 24923
+Privada u.. #|
+       2018  |   .2212816   .3228935     0.69   0.493    -.4115953    .85
+> 41585
+Privada u.. #|
+       2020  |   .1433599   .3203791     0.45   0.655    -.4845888    .77
+> 13086
+Privada u.. #|
+       2022  |   .4338357   .3150456     1.38   0.169    -.1836592    1.0
+> 51331
+Privada u.. #|
+       2024  |  -.0481326   .2814426    -0.17   0.864     -.599765    .50
+> 34998
+Sin afili.. #|
+       2018  |   -.195823   .0663787    -2.95   0.003    -.3259263   -.06
+> 57197
+Sin afili.. #|
+       2020  |  -.1117755   .0556727    -2.01   0.045     -.220895    -.0
+> 02656
+Sin afili.. #|
+       2022  |  -.0539463   .0564344    -0.96   0.339    -.1645587     .0
+> 56666
+Sin afili.. #|
+       2024  |  -.0802887   .0565856    -1.42   0.156    -.1911974      .
+> 03062
+             |
+      empleo |
+Cuenta pr..  |   .0778306    .018697     4.16   0.000     .0411843     .1
+> 14477
+  Empleador  |   .1476884   .0194819     7.58   0.000     .1095036    .18
+> 58732
+ No trabaja  |    .181052   .0173252    10.45   0.000     .1470942    .21
+> 50098
+             |
+     quintil |
+          2  |   .0769757   .0177508     4.34   0.000     .0421838    .11
+> 17677
+          3  |   .0974146   .0193506     5.03   0.000     .0594871     .1
+> 35342
+          4  |   .1283713   .0206635     6.21   0.000     .0878704    .16
+> 88721
+          5  |   .2146478   .0235366     9.12   0.000     .1685158    .26
+> 07799
+             |
+1.adulto_m~r |   .1655438   .0190506     8.69   0.000     .1282044    .20
+> 28833
+    1.menor5 |   .1923321   .0174481    11.02   0.000     .1581334    .22
+> 65307
+   tot_integ |  -.0426879   .0040839   -10.45   0.000    -.0506925   -.03
+> 46834
+1.mujer_jefa |  -.0320848   .0129292    -2.48   0.013    -.0574263   -.00
+> 67433
+   edad_jefe |   .0095017   .0006165    15.41   0.000     .0082933      .
+> 01071
+             |
+       escol |
+Básica in..  |   .1407883   .0245979     5.72   0.000      .092576    .18
+> 90006
+Básica co..  |   .0794852   .0215115     3.70   0.000     .0373223    .12
+> 16481
+Media sup..  |   .0285266   .0248442     1.15   0.251    -.0201684    .07
+> 72216
+             |
+     1.rural |   .1543013   .0129765    11.89   0.000     .1288672    .17
+> 97354
+             |
+     entidad |
+          2  |  -.4388957   .0461016    -9.52   0.000    -.5292556   -.34
+> 85359
+          3  |   -.349431   .0423723    -8.25   0.000    -.4324814   -.26
+> 63806
+          4  |  -.0605459   .0379996    -1.59   0.111    -.1350257     .0
+> 13934
+          5  |  -.2244642   .0360629    -6.22   0.000    -.2951482   -.15
+> 37803
+          6  |  -.1696752   .0393841    -4.31   0.000    -.2468686   -.09
+> 24818
+          7  |   .0248888   .0380213     0.65   0.513    -.0496336    .09
+> 94112
+          8  |  -.3041942   .0374193    -8.13   0.000    -.3775366   -.23
+> 08518
+          9  |  -.1699849   .0411058    -4.14   0.000    -.2505529   -.08
+> 94168
+         10  |  -.1539189   .0360288    -4.27   0.000    -.2245361   -.08
+> 33017
+         11  |  -.0535976   .0368985    -1.45   0.146    -.1259193    .01
+> 87241
+         12  |    .018156    .036192     0.50   0.616     -.052781     .0
+> 89093
+         13  |   .0806241   .0351156     2.30   0.022     .0117968    .14
+> 94513
+         14  |  -.0022145   .0356521    -0.06   0.950    -.0720933    .06
+> 76642
+         15  |  -.1936218   .0385688    -5.02   0.000    -.2692173   -.11
+> 80262
+         16  |   .1560879   .0343454     4.54   0.000     .0887703    .22
+> 34055
+         17  |  -.0811914   .0375025    -2.16   0.030    -.1546968   -.00
+> 76859
+         18  |  -.1349097   .0382265    -3.53   0.000    -.2098343    -.0
+> 59985
+         19  |  -.2560087   .0415109    -6.17   0.000    -.3373707   -.17
+> 46467
+         20  |   .1329479   .0345522     3.85   0.000      .065225    .20
+> 06707
+         21  |    .029093   .0364267     0.80   0.424    -.0423038    .10
+> 04899
+         22  |  -.1061641   .0362308    -2.93   0.003    -.1771771    -.0
+> 35151
+         23  |  -.2321467   .0427571    -5.43   0.000    -.3159513   -.14
+> 83421
+         24  |   -.011463   .0363975    -0.31   0.753    -.0828028    .05
+> 98768
+         25  |  -.1322766   .0346793    -3.81   0.000    -.2002486   -.06
+> 43046
+         26  |  -.2641686   .0417974    -6.32   0.000    -.3460922   -.18
+> 22449
+         27  |  -.0457232   .0386475    -1.18   0.237    -.1214729    .03
+> 00265
+         28  |  -.1336001   .0401796    -3.33   0.001    -.2123529   -.05
+> 48473
+         29  |  -.0521905   .0387294    -1.35   0.178    -.1281007    .02
+> 37198
+         30  |   .0581916   .0351144     1.66   0.097    -.0106334    .12
+> 70165
+         31  |   .0072569    .036115     0.20   0.841    -.0635292     .0
+> 78043
+         32  |  -.0003675   .0340265    -0.01   0.991    -.0670599     .0
+> 66325
+             |
+       _cons |  -2.851347   .0556982   -51.19   0.000    -2.960517   -2.7
+> 42178
+-------------------------------------------------------------------------
+> -----
+
+. margins anio, dydx(afil_jefe) saving("resultados_gc/ame_interaccion", r
+> eplace)
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(gc), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+1.afil_jefe  |  (base outcome)
+-------------+-----------------------------------------------------------
+> -----
+2.afil_jefe  |
+        anio |
+       2016  |  -.0002924   .0024284    -0.12   0.904    -.0050522    .00
+> 44674
+       2018  |   .0024596   .0028467     0.86   0.388    -.0031199    .00
+> 80391
+       2020  |   .0025669   .0031078     0.83   0.409    -.0035245    .00
+> 86582
+       2022  |   .0052722   .0026567     1.98   0.047     .0000651    .01
+> 04794
+       2024  |   .0017391   .0028052     0.62   0.535    -.0037591    .00
+> 72374
+-------------+-----------------------------------------------------------
+> -----
+3.afil_jefe  |
+        anio |
+       2016  |   -.001656   .0075836    -0.22   0.827      -.01652     .0
+> 13208
+       2018  |  -.0047813   .0058089    -0.82   0.410    -.0161669    .00
+> 66044
+       2020  |  -.0007541   .0068871    -0.11   0.913     -.014253    .01
+> 27448
+       2022  |   -.011706   .0042559    -2.75   0.006    -.0200475   -.00
+> 33645
+       2024  |  -.0136569   .0036725    -3.72   0.000     -.020855   -.00
+> 64588
+-------------+-----------------------------------------------------------
+> -----
+4.afil_jefe  |
+        anio |
+       2016  |   .0095694    .001814     5.28   0.000      .006014    .01
+> 31248
+       2018  |   .0111878   .0017269     6.48   0.000      .007803    .01
+> 45725
+       2020  |   .0121378   .0023309     5.21   0.000     .0075693    .01
+> 67063
+       2022  |   .0086394   .0022495     3.84   0.000     .0042302    .01
+> 30485
+       2024  |   .0122796   .0025361     4.84   0.000     .0073087    .01
+> 72505
+-------------+-----------------------------------------------------------
+> -----
+5.afil_jefe  |
+        anio |
+       2016  |   .0013869   .0105364     0.13   0.895    -.0192646    .02
+> 20384
+       2018  |   .0132831   .0122515     1.08   0.278    -.0107299    .03
+> 72962
+       2020  |   .0140088   .0167062     0.84   0.402    -.0187357    .04
+> 67533
+       2022  |   .0359232   .0190007     1.89   0.059    -.0013185    .07
+> 31648
+       2024  |  -.0006808   .0055856    -0.12   0.903    -.0116286     .0
+> 10267
+-------------+-----------------------------------------------------------
+> -----
+6.afil_jefe  |
+        anio |
+       2016  |   .0138713   .0026847     5.17   0.000     .0086092    .01
+> 91334
+       2018  |    .003613   .0020371     1.77   0.076    -.0003797    .00
+> 76058
+       2020  |   .0129455   .0022033     5.88   0.000      .008627    .01
+> 72641
+       2022  |   .0137285   .0018171     7.56   0.000     .0101669    .01
+> 72901
+       2024  |   .0131591   .0020129     6.54   0.000     .0092138    .01
+> 71044
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+(file resultados_gc/ame_interaccion.dta not found)
+
+. 
+. *----------------------------------------------------------------------
+. * 6. Probit con selección (heckprobit)
+. *   Selección: ¿el hogar tuvo gasto de bolsillo en salud?
+. *   Resultado: dado que gastó, ¿fue catastrófico?
+. *   Restricción de exclusión: otro integrante (no el jefe) con segurida
+> d social
+. *   Se usan regiones en lugar de estados para que converja en tiempo ra
+> zonable.
+. *----------------------------------------------------------------------
+. timer on 2
+
+. svy: heckprobit gc $X i.region, ///
+>     select(gasto_pos = $X i.region i.ss_otro) iterate(100)
+(running heckprobit on estimation sample)
+
+Survey: Probit model with sample selection
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+                                                 Design df       =      4
+> 4,286
+                                                 F(28, 44259)    =      1
+> 56.78
+                                                 Prob > F        =      0
+> .0000
+
+-------------------------------------------------------------------------
+> -----
+             |             Linearized
+             | Coefficient  std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+gc           |
+   afil_jefe |
+     ISSSTE  |   .0420446   .0233915     1.80   0.072    -.0038033    .08
+> 78924
+Pemex/Def~a  |  -.1619145   .0678982    -2.38   0.017    -.2949961   -.02
+> 88329
+Pública s..  |   .1956966   .0170598    11.47   0.000     .1622591    .22
+> 91341
+Privada u..  |   .1701989   .0767845     2.22   0.027        .0197    .32
+> 06979
+Sin afili..  |   .2020032   .0157716    12.81   0.000     .1710905    .23
+> 29158
+             |
+      empleo |
+Cuenta pr..  |   .0838201   .0184928     4.53   0.000     .0475739    .12
+> 00662
+  Empleador  |   .1569167   .0191713     8.18   0.000     .1193406    .19
+> 44929
+ No trabaja  |   .1684614      .0172     9.79   0.000     .1347492    .20
+> 21737
+             |
+     quintil |
+          2  |   .0668657   .0174345     3.84   0.000     .0326938    .10
+> 10377
+          3  |   .0824943   .0188356     4.38   0.000     .0455762    .11
+> 94123
+          4  |   .1066318   .0201091     5.30   0.000     .0672177    .14
+> 60459
+          5  |   .1791092   .0231083     7.75   0.000     .1338164    .22
+> 44019
+             |
+1.adulto_m~r |   .1694756   .0188242     9.00   0.000     .1325798    .20
+> 63714
+    1.menor5 |   .1997151    .017114    11.67   0.000     .1661713    .23
+> 32589
+   tot_integ |  -.0483246   .0041938   -11.52   0.000    -.0565445   -.04
+> 01048
+1.mujer_jefa |  -.0306388   .0128252    -2.39   0.017    -.0557764   -.00
+> 55013
+   edad_jefe |   .0095847   .0006109    15.69   0.000     .0083874    .01
+> 07821
+             |
+       escol |
+Básica in..  |   .1446374   .0245235     5.90   0.000     .0965709     .1
+> 92704
+Básica co..  |   .0795345   .0214305     3.71   0.000     .0375302    .12
+> 15387
+Media sup..  |   .0238249   .0247708     0.96   0.336    -.0247264    .07
+> 23761
+             |
+     1.rural |   .1730685   .0127798    13.54   0.000     .1480198    .19
+> 81172
+             |
+        anio |
+       2018  |   .0107472   .0220324     0.49   0.626    -.0324367     .0
+> 53931
+       2020  |   .2703327   .0201045    13.45   0.000     .2309275    .30
+> 97379
+       2022  |   .1257414   .0214007     5.88   0.000     .0837955    .16
+> 76872
+       2024  |   .1657517   .0212265     7.81   0.000     .1241475     .2
+> 07356
+             |
+      region |
+Centro-oc~e  |    .237557   .0160224    14.83   0.000     .2061528    .26
+> 89613
+     Centro  |   .1479701    .019072     7.76   0.000     .1105886    .18
+> 53515
+Sur-sureste  |   .2767946   .0174522    15.86   0.000     .2425881    .31
+> 10012
+             |
+       _cons |  -3.060098   .0439594   -69.61   0.000    -3.146259   -2.9
+> 73937
+-------------+-----------------------------------------------------------
+> -----
+gasto_pos    |
+   afil_jefe |
+     ISSSTE  |   .0352562   .0122991     2.87   0.004     .0111498    .05
+> 93627
+Pemex/Def~a  |  -.0182507   .0325783    -0.56   0.575    -.0821047    .04
+> 56033
+Pública s..  |   .1319352   .0099324    13.28   0.000     .1124676    .15
+> 14029
+Privada u..  |   -.034583     .03673    -0.94   0.346    -.1065745    .03
+> 74084
+Sin afili..  |   .1311455   .0091717    14.30   0.000     .1131689    .14
+> 91221
+             |
+      empleo |
+Cuenta pr..  |    .018718   .0100742     1.86   0.063    -.0010277    .03
+> 84637
+  Empleador  |   .1483875    .010861    13.66   0.000     .1270998    .16
+> 96752
+ No trabaja  |  -.0287113   .0091217    -3.15   0.002      -.04659   -.01
+> 08325
+             |
+     quintil |
+          2  |   .1728156   .0096416    17.92   0.000     .1539179    .19
+> 17134
+          3  |   .2313434   .0102217    22.63   0.000     .2113088     .2
+> 51378
+          4  |   .2795347   .0113107    24.71   0.000     .2573656    .30
+> 17039
+          5  |   .3993025   .0128479    31.08   0.000     .3741204    .42
+> 44847
+             |
+1.adulto_m~r |   .0712099   .0097587     7.30   0.000     .0520827    .09
+> 03371
+    1.menor5 |   .1202317   .0082242    14.62   0.000     .1041122    .13
+> 63512
+   tot_integ |   .0880466   .0022616    38.93   0.000     .0836137    .09
+> 24794
+1.mujer_jefa |    .060268   .0069521     8.67   0.000     .0466417    .07
+> 38944
+   edad_jefe |   .0011769   .0003012     3.91   0.000     .0005867    .00
+> 17672
+             |
+       escol |
+Básica in..  |  -.1563186   .0128083   -12.20   0.000     -.181423   -.13
+> 12142
+Básica co..  |  -.1046216   .0100991   -10.36   0.000     -.124416   -.08
+> 48272
+Media sup..  |  -.0796443   .0111581    -7.14   0.000    -.1015145   -.05
+> 77742
+             |
+     1.rural |   .0054287   .0086482     0.63   0.530    -.0115219    .02
+> 23793
+             |
+        anio |
+       2018  |  -.0255662   .0124718    -2.05   0.040    -.0500113   -.00
+> 11212
+       2020  |   .3637319   .0124276    29.27   0.000     .3393735    .38
+> 80903
+       2022  |   .2795778    .012524    22.32   0.000     .2550305     .3
+> 04125
+       2024  |   .2698145   .0125373    21.52   0.000     .2452411    .29
+> 43878
+             |
+      region |
+Centro-oc~e  |   .3460771   .0089862    38.51   0.000      .328464    .36
+> 36902
+     Centro  |   .2969628    .011395    26.06   0.000     .2746285    .31
+> 92972
+Sur-sureste  |   .4897618    .010251    47.78   0.000     .4696696    .50
+> 98539
+             |
+   1.ss_otro |   .0549019   .0079623     6.90   0.000     .0392956    .07
+> 05082
+       _cons |  -.8394406     .02245   -37.39   0.000    -.8834431   -.79
+> 54381
+-------------+-----------------------------------------------------------
+> -----
+     /athrho |   2.311175    .912811     2.53   0.011     .5220493      4
+> .1003
+-------------+-----------------------------------------------------------
+> -----
+         rho |    .980532   .0351952                      .4792801    .99
+> 94512
+-------------------------------------------------------------------------
+> -----
+
+. estimates store heck_gc
+
+. * La prueba de rho = 0 es la t de /athrho en la tabla (con svy no hay p
+> rueba LR)
+. margins, dydx(afil_jefe empleo quintil adulto_mayor menor5 rural anio) 
+> ///
+>     predict(pcond) nose saving("resultados_gc/ame_heckprobit_pcond", re
+> place)
+
+Average marginal effects                               Number of obs = 41
+> 5,138
+
+Expression: Pr(gc=1|gasto_pos=1), predict(pcond)
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo 2.quintil 3.quintil 4.quintil
+            5.quintil 1.adulto_mayor 1.menor5 1.rural 2018.anio
+            2020.anio 2022.anio 2024.anio
+
+-------------------------------------------------------------------------
+> -----
+             |      dy/dx
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0027987
+Pemex/Def~a  |   -.011621
+Pública s..  |   .0155812
+Privada u..  |   .0185141
+Sin afili..  |   .0163215
+             |
+      empleo |
+Cuenta pr..  |   .0073103
+  Empleador  |   .0112251
+ No trabaja  |   .0181075
+             |
+     quintil |
+          2  |   .0011711
+          3  |   .0010302
+          4  |   .0020931
+          5  |    .006334
+             |
+1.adulto_m~r |   .0155732
+    1.menor5 |   .0181788
+     1.rural |   .0185223
+             |
+        anio |
+       2018  |   .0017883
+       2020  |    .016873
+       2022  |   .0039236
+       2024  |   .0081499
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+. * nose: con errores estándar linealizados este paso tarda más de 25 min
+> utos
+. timer off 2
+
+. timer list 2
+   2:    137.41 /        1 =     137.4110
+
+. 
+. *----------------------------------------------------------------------
+. * 7. Robustez: umbrales y gasto empobrecedor (probit con diseño)
+. *----------------------------------------------------------------------
+. foreach dep in gc10 gc25 gc40 empob {
+  2.     di as txt _n "== Robustez: `dep' =="
+  3.     qui svy: probit `dep' $X i.entidad
+  4.     margins, dydx(afil_jefe empleo) saving("resultados_gc/ame_`dep'"
+> , replace)
+  5. }
+
+== Robustez: gc10 ==
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(gc10), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0098701   .0027432     3.60   0.000     .0044933    .01
+> 52469
+Pemex/Def~a  |  -.0244958   .0058997    -4.15   0.000    -.0360594   -.01
+> 29323
+Pública s..  |   .0318274   .0021603    14.73   0.000     .0275932    .03
+> 60615
+Privada u..  |   .0269834   .0093454     2.89   0.004     .0086662    .04
+> 53006
+Sin afili..  |   .0248693   .0019503    12.75   0.000     .0210466    .02
+> 86921
+             |
+      empleo |
+Cuenta pr..  |   .0130505   .0022498     5.80   0.000     .0086408    .01
+> 74602
+  Empleador  |   .0267778   .0024934    10.74   0.000     .0218906    .03
+> 16649
+ No trabaja  |   .0237832   .0021256    11.19   0.000     .0196169    .02
+> 79495
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+== Robustez: gc25 ==
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(gc25), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0022737   .0015078     1.51   0.132    -.0006816     .0
+> 05229
+Pemex/Def~a  |  -.0106567   .0028921    -3.68   0.000    -.0163254   -.00
+> 49881
+Pública s..  |   .0136661   .0012721    10.74   0.000     .0111728    .01
+> 61593
+Privada u..  |   .0135154   .0060954     2.22   0.027     .0015683    .02
+> 54625
+Sin afili..  |    .013543   .0011535    11.74   0.000     .0112822    .01
+> 58039
+             |
+      empleo |
+Cuenta pr..  |   .0062839   .0012623     4.98   0.000     .0038097    .00
+> 87582
+  Empleador  |   .0113276   .0014126     8.02   0.000      .008559    .01
+> 40963
+ No trabaja  |   .0137249   .0012805    10.72   0.000      .011215    .01
+> 62347
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+== Robustez: gc40 ==
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(gc40), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |   .0016871   .0010178     1.66   0.097    -.0003077    .00
+> 36819
+Pemex/Def~a  |  -.0023004   .0019797    -1.16   0.245    -.0061807    .00
+> 15799
+Pública s..  |   .0069847   .0008526     8.19   0.000     .0053136    .00
+> 86558
+Privada u..  |   .0078134   .0044069     1.77   0.076    -.0008242    .01
+> 64511
+Sin afili..  |   .0070209   .0007684     9.14   0.000     .0055148    .00
+> 85271
+             |
+      empleo |
+Cuenta pr..  |   .0041155    .000839     4.90   0.000     .0024709      .
+> 00576
+  Empleador  |   .0049688   .0008839     5.62   0.000     .0032364    .00
+> 67012
+ No trabaja  |   .0085194   .0008423    10.11   0.000     .0068684    .01
+> 01704
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+== Robustez: empob ==
+
+Average marginal effects
+
+Number of strata =  2,878                        Number of obs   =     41
+> 5,138
+Number of PSUs   = 47,164                        Population size = 179,40
+> 0,061
+Model VCE: Linearized                            Design df       =      4
+> 4,286
+
+Expression: Pr(empob), predict()
+dy/dx wrt:  2.afil_jefe 3.afil_jefe 4.afil_jefe 5.afil_jefe 6.afil_jefe
+            2.empleo 3.empleo 4.empleo
+
+-------------------------------------------------------------------------
+> -----
+             |            Delta-method
+             |      dy/dx   std. err.      t    P>|t|     [95% conf. inte
+> rval]
+-------------+-----------------------------------------------------------
+> -----
+   afil_jefe |
+     ISSSTE  |  -.0003283   .0008166    -0.40   0.688    -.0019289    .00
+> 12722
+Pemex/Def~a  |  -.0003653   .0018407    -0.20   0.843    -.0039731    .00
+> 32425
+Pública s..  |   .0050308   .0006092     8.26   0.000     .0038368    .00
+> 62247
+Privada u..  |  -.0003861   .0029971    -0.13   0.897    -.0062606    .00
+> 54883
+Sin afili..  |   .0045533   .0005708     7.98   0.000     .0034346    .00
+> 56721
+             |
+      empleo |
+Cuenta pr..  |   .0003814   .0005855     0.65   0.515    -.0007663    .00
+> 15291
+  Empleador  |   .0005857   .0007206     0.81   0.416    -.0008267    .00
+> 19981
+ No trabaja  |    .002611   .0006426     4.06   0.000     .0013515    .00
+> 38706
+-------------------------------------------------------------------------
+> -----
+Note: dy/dx for factor levels is the discrete change from the base level.
+
+. 
+. *----------------------------------------------------------------------
+. * 8. Exportar efectos marginales a CSV
+. *----------------------------------------------------------------------
+. foreach f in ame_probit ame_interaccion ame_heckprobit_pcond ame_gc10 a
+> me_gc25 ame_gc40 ame_empob {
+  2.     use "resultados_gc/`f'.dta", clear
+  3.     export delimited using "resultados_gc/`f'.csv", replace
+  4. }
+(Created by command margins; also see char list)
+file resultados_gc/ame_probit.csv saved
+(Created by command margins; also see char list)
+(file resultados_gc/ame_interaccion.csv not found)
+file resultados_gc/ame_interaccion.csv saved
+(Created by command margins; also see char list)
+file resultados_gc/ame_heckprobit_pcond.csv saved
+(Created by command margins; also see char list)
+file resultados_gc/ame_gc10.csv saved
+(Created by command margins; also see char list)
+file resultados_gc/ame_gc25.csv saved
+(Created by command margins; also see char list)
+file resultados_gc/ame_gc40.csv saved
+(Created by command margins; also see char list)
+file resultados_gc/ame_empob.csv saved
+
+. 
+. di as res _n "Listo."
+
+Listo.
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\cynth\OneDrive\Escritorio\Tercer semestre\2. Temas 
+> selectos de microeconometria\Trabajo final\Replica_Cerecero_2026\datos\
+> resultados_gc/gasto_catastrofico_stata.log
+  log type:  text
+ closed on:   8 Dec 2026, 21:03:38
+-------------------------------------------------------------------------
