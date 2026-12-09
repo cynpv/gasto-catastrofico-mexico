@@ -1,0 +1,5 @@
+*.dta
+!replica_king_2009/dataverse_files/*.dta
+*.smcl
+~$*
+.DS_Store
